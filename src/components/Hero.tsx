@@ -29,15 +29,15 @@ export const Hero: React.FC = () => {
       <section
         id="home"
         aria-label="Introduction"
-        className="px-5 sm:px-10 lg:px-12 pt-6 pb-6 lg:pt-6 lg:pb-8"
+        className="px-5 sm:px-8 lg:px-[clamp(1.5rem,3vw,3rem)] pt-[clamp(1rem,2.4dvh,1.5rem)] pb-6 lg:pb-8"
       >
-        <div className="neu-raised rounded-3xl px-7 sm:px-10 lg:px-12 py-10 sm:py-12 lg:py-14">
+        <div className="neu-raised rounded-3xl px-[clamp(1.5rem,3.2vw,3rem)] py-[clamp(1.75rem,3.8dvh,3.5rem)]">
           <div className="max-w-3xl">
             <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-3.5">
               Cyber &amp; Digital Risk Advisory · PwC India
             </p>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-[#141921] leading-[1.08] mb-4 text-balance">
+            <h1 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold tracking-tight text-[#141921] leading-[1.08] mb-4 text-balance">
               <span className="text-[#404A5A] font-medium">Hi, I&apos;m </span>
               Ashutosh Singh
             </h1>

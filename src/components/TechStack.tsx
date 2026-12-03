@@ -94,7 +94,7 @@ export const TechStack: React.FC = () => {
                       <span className="w-10 h-10 rounded-full neu-icon-well flex items-center justify-center shrink-0">
                         <GraduationCap className="w-4.5 h-4.5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />
                       </span>
-                      <span className="truncate sm:whitespace-normal">{item.degree}</span>
+                      <span className="leading-snug">{item.degree}</span>
                     </span>
                     <div className="flex items-center gap-3 shrink-0 ml-2">
                       <span className="hidden sm:inline-block font-mono text-xs font-medium text-[#404A5A]">

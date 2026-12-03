@@ -165,9 +165,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             {/* Left-Aligned, Thumb-Friendly Navigation Links */}
             <nav
               aria-label="Mobile Navigation"
-              className="flex-1 overflow-y-auto px-4 py-4"
+              className="flex-1 min-h-0 overflow-y-auto px-4 py-[clamp(0.5rem,1.6dvh,1rem)]"
             >
-              <ul className="space-y-1.5">
+              <ul className="space-y-[clamp(0.25rem,0.7dvh,0.4rem)]">
                 {NAV_LINKS.map((link) => {
                   const isActive = activeSection === link.id;
                   const IconComponent = link.Icon;
@@ -177,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                         href={link.href}
                         aria-current={isActive ? 'location' : undefined}
                         onClick={(e) => scrollToSection(e, link.href)}
-                        className={`flex items-center justify-between min-h-[44px] px-4 py-3 rounded-xl font-sans text-sm transition-transform duration-150 active:scale-98 ${
+                        className={`flex items-center justify-between min-h-[44px] px-4 py-[clamp(0.5rem,1.2dvh,0.75rem)] rounded-xl font-sans text-sm transition-transform duration-150 active:scale-98 ${
                           isActive
                             ? 'neu-inset text-[#141921] font-semibold'
                             : 'text-[#2F3745] font-medium hover:text-[#141921]'
@@ -203,11 +203,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             </nav>
 
             {/* Compact Sheet Footer */}
-            <div className="px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
-              <div className="neu-divider mb-4" />
+            <div className="px-5 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
+              <div className="neu-divider mb-3.5" />
               <PWAInstallButton
                 onInstalled={() => setMobileOpen(false)}
-                className="w-full mb-3.5"
+                className="w-full mb-3"
               />
               <p className="font-mono text-[11px] font-medium text-[#2F3745]">
                 PwC India · Gurugram
@@ -220,15 +220,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
         </div>
       )}
 
-      {/* Desktop Left Sticky Neumorphic Rail */}
+      {/* Desktop Left Sticky Neumorphic Rail (Fluid percentage width & viewport-height scaling) */}
       <aside
         aria-label="Profile sidebar"
-        className="hidden lg:flex flex-col justify-center w-[280px] xl:w-[300px] shrink-0 h-dvh sticky top-0 py-6 pl-6 pr-2 select-none"
+        className="hidden lg:flex flex-col justify-center lg:w-[21%] lg:min-w-[232px] lg:max-w-[292px] shrink-0 h-dvh sticky top-0 py-[clamp(0.75rem,2.4dvh,1.5rem)] pl-[clamp(0.875rem,1.6vw,1.5rem)] pr-2 select-none"
       >
-        <div className="neu-raised rounded-3xl flex flex-col items-center w-full text-center px-5 py-7 overflow-y-auto max-h-[calc(100dvh-3rem)]">
+        <div className="neu-raised rounded-3xl flex flex-col justify-between items-center w-full max-h-full text-center px-[clamp(0.9rem,1.35vw,1.35rem)] py-[clamp(0.9rem,2.2dvh,1.65rem)] overflow-y-auto">
           {/* Top Profile Identity Block */}
           <div className="w-full flex flex-col items-center shrink-0">
-            <div className="relative mb-4 p-1.5 rounded-full neu-avatar-ring transition-transform duration-200 ease-out hover:scale-103">
+            <div className="relative mb-[clamp(0.45rem,1.3dvh,0.95rem)] p-1 rounded-full neu-avatar-ring transition-transform duration-200 ease-out hover:scale-103">
               <img
                 src="./dp.jpg"
                 alt="Ashutosh Singh"
@@ -236,39 +236,39 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 height={80}
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-20 h-20 rounded-full object-cover"
+                className="w-[clamp(3.25rem,8.5dvh,5rem)] h-[clamp(3.25rem,8.5dvh,5rem)] rounded-full object-cover"
               />
               <span
                 title="Verified Cyber & Digital Risk Practitioner"
-                className="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full neu-btn-accent text-white flex items-center justify-center ring-2 ring-[#E0E5EC]"
+                className="absolute bottom-0 right-0 w-[clamp(1.25rem,2.8dvh,1.5rem)] h-[clamp(1.25rem,2.8dvh,1.5rem)] rounded-full neu-btn-accent text-white flex items-center justify-center ring-2 ring-[#E0E5EC]"
               >
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <ShieldCheck className="w-[clamp(0.7rem,1.6dvh,0.875rem)] h-[clamp(0.7rem,1.6dvh,0.875rem)]" aria-hidden="true" />
               </span>
             </div>
 
-            <p className="font-display text-lg xl:text-[19px] font-bold tracking-tight text-[#141921] leading-snug">
+            <p className="font-display text-[clamp(0.95rem,2.05dvh,1.1875rem)] font-bold tracking-tight text-[#141921] leading-snug">
               Ashutosh Singh
             </p>
 
-            <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#2F3745] mt-1">
+            <p className="font-mono text-[clamp(0.625rem,1.3dvh,0.6875rem)] font-semibold tracking-[0.05em] text-[#2F3745] mt-0.5">
               Associate - PwC India
             </p>
 
-            <p className="font-mono text-[11px] text-[#404A5A] mt-0.5">
+            <p className="font-mono text-[clamp(0.6rem,1.2dvh,0.6875rem)] text-[#404A5A] mt-0.5 leading-snug">
               Cyber &amp; Digital Risk · Gurugram
             </p>
           </div>
 
-          <div className="w-full px-1 my-5 shrink-0">
+          <div className="w-full px-1 my-[clamp(0.5rem,1.6dvh,1.15rem)] shrink-0">
             <div className="neu-divider" />
           </div>
 
-          {/* Center Vertical Navigation Menu (Recessed Concave Active State like Reference) */}
+          {/* Center Vertical Navigation Menu (Fluid vertical rhythm so all 8 items always fit cleanly) */}
           <nav
             aria-label="Main Navigation"
-            className="w-full"
+            className="w-full flex-1 flex flex-col justify-center min-h-0"
           >
-            <ul className="flex flex-col items-center space-y-1.5 w-full">
+            <ul className="flex flex-col items-center space-y-[clamp(0.125rem,0.55dvh,0.375rem)] w-full">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 const IconComponent = link.Icon;
@@ -278,14 +278,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                       href={link.href}
                       aria-current={isActive ? 'location' : undefined}
                       onClick={(e) => scrollToSection(e, link.href)}
-                      className={`flex items-center gap-3 w-full px-4 py-2.5 rounded-xl font-sans text-[13px] leading-tight transition-transform duration-150 ease-out hover:translate-x-0.5 active:scale-98 whitespace-nowrap ${
+                      className={`flex items-center gap-3 w-full px-[clamp(0.75rem,1.1vw,1rem)] py-[clamp(0.35rem,0.95dvh,0.625rem)] rounded-xl font-sans text-[clamp(0.75rem,1.55dvh,0.84rem)] leading-tight transition-transform duration-150 ease-out hover:translate-x-0.5 active:scale-98 whitespace-nowrap ${
                         isActive
                           ? 'neu-inset text-[#141921] font-semibold'
                           : 'text-[#2F3745] font-medium hover:text-[#141921]'
                       }`}
                     >
                       <IconComponent
-                        className={`w-4 h-4 shrink-0 stroke-[1.6] ${
+                        className={`w-[clamp(0.875rem,1.8dvh,1rem)] h-[clamp(0.875rem,1.8dvh,1rem)] shrink-0 stroke-[1.6] ${
                           isActive ? 'text-[#141921]' : 'text-[#3F4959]'
                         }`}
                         aria-hidden="true"
@@ -299,10 +299,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           </nav>
 
           {/* Clean Bottom Install Action & Copyright */}
-          <div className="w-full mt-5 shrink-0">
-            <div className="neu-divider mb-4" />
-            <PWAInstallButton className="w-full mb-3.5" />
-            <p className="font-mono text-[10px] text-[#404A5A]">
+          <div className="w-full mt-[clamp(0.5rem,1.5dvh,1.1rem)] shrink-0">
+            <div className="neu-divider mb-[clamp(0.5rem,1.3dvh,0.9rem)]" />
+            <PWAInstallButton compact className="w-full mb-[clamp(0.45rem,1.1dvh,0.8rem)]" />
+            <p className="font-mono text-[clamp(0.6rem,1.15dvh,0.65rem)] text-[#404A5A]">
               © {new Date().getFullYear()} Ashutosh Singh
             </p>
           </div>

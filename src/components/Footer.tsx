@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
               <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
                 Email (Tap to Copy)
               </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block truncate mt-0.5">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block break-all sm:break-normal mt-0.5">
                 kshatriya205902@gmail.com
               </span>
             </div>

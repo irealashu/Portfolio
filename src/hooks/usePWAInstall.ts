@@ -5,8 +5,29 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
+let sharedDeferredPrompt: BeforeInstallPromptEvent | null = null;
+const promptSubscribers = new Set<(prompt: BeforeInstallPromptEvent | null) => void>();
+
+const setSharedDeferredPrompt = (prompt: BeforeInstallPromptEvent | null) => {
+  sharedDeferredPrompt = prompt;
+  promptSubscribers.forEach((cb) => cb(prompt));
+};
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e: Event) => {
+    e.preventDefault();
+    setSharedDeferredPrompt(e as BeforeInstallPromptEvent);
+  });
+
+  window.addEventListener('appinstalled', () => {
+    setSharedDeferredPrompt(null);
+  });
+}
+
 export function usePWAInstall() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(
+    () => sharedDeferredPrompt
+  );
   const [isInstalled, setIsInstalled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return (
@@ -17,6 +38,9 @@ export function usePWAInstall() {
   const [isIOS, setIsIOS] = useState(false);
 
   useEffect(() => {
+    setDeferredPrompt(sharedDeferredPrompt);
+    promptSubscribers.add(setDeferredPrompt);
+
     const standaloneQuery = window.matchMedia('(display-mode: standalone)');
     const syncStandalone = () => {
       const standalone =
@@ -34,22 +58,16 @@ export function usePWAInstall() {
       (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
     setIsIOS(isIOSDevice);
 
-    const handleBeforeInstallPrompt = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e as BeforeInstallPromptEvent);
-    };
-
     const handleAppInstalled = () => {
       setIsInstalled(true);
-      setDeferredPrompt(null);
+      setSharedDeferredPrompt(null);
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
+      promptSubscribers.delete(setDeferredPrompt);
       standaloneQuery.removeEventListener('change', syncStandalone);
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
@@ -60,7 +78,7 @@ export function usePWAInstall() {
     const { outcome } = await deferredPrompt.userChoice;
     if (outcome === 'accepted') {
       setIsInstalled(true);
-      setDeferredPrompt(null);
+      setSharedDeferredPrompt(null);
       return true;
     }
     return false;

@@ -5,11 +5,13 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
 interface PWAInstallButtonProps {
   onInstalled?: () => void;
   className?: string;
+  compact?: boolean;
 }
 
 export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   onInstalled,
   className = '',
+  compact = false,
 }) => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
@@ -27,6 +29,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
     return null;
   }
 
+  const sizeClasses = compact
+    ? 'min-h-[clamp(2.15rem,4.6dvh,2.75rem)] px-3.5 py-[clamp(0.35rem,0.85dvh,0.6rem)] text-[clamp(0.7rem,1.35dvh,0.75rem)]'
+    : 'min-h-[44px] px-4 py-2.5 text-xs';
+
   if (isInstallable) {
     return (
       <button
@@ -35,7 +41,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           const accepted = await install();
           if (accepted) onInstalled?.();
         }}
-        className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#141921] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-xl neu-btn font-mono font-semibold text-[#141921] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${sizeClasses} ${className}`}
       >
         <Download className="w-3.5 h-3.5 text-[#252C38] shrink-0" aria-hidden="true" />
         <span>Install App</span>
@@ -49,7 +55,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#141921] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${className}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl neu-btn font-mono font-semibold text-[#141921] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${sizeClasses} ${className}`}
         >
           <Download className="w-3.5 h-3.5 text-[#252C38] shrink-0" aria-hidden="true" />
           <span>Install App</span>
