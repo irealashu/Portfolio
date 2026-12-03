@@ -9,11 +9,8 @@
     <meta name="author" content="Ashutosh Singh" />
     <meta name="color-scheme" content="only light" />
     <meta name="theme-color" content="#E0E5EC" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E0E5EC" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#E0E5EC" />
     <meta name="application-name" content="Ashutosh" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Ashutosh" />
 
@@ -47,10 +44,26 @@
     <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
-    <!-- Typography: Plus Jakarta Sans, DM Sans and JetBrains Mono -->
+    <!-- Typography: Non-blocking Plus Jakarta Sans, DM Sans and JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      />
+    </noscript>
 
     <!-- Schema.org Structured Data (ProfilePage + Person Graph) -->
     <script type="application/ld+json">
@@ -118,7 +131,7 @@
     }
     </script>
 </head>
-<body class="bg-[#E0E5EC] text-[#1D222B] antialiased selection:bg-[#2E3746] selection:text-white">
+<body class="bg-[#E0E5EC] text-[#141921] antialiased selection:bg-[#252C38] selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 </body>

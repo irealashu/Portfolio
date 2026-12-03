@@ -51,7 +51,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['dp.jpg', 'icon.svg', 'apple-touch-icon.png'],
+      injectRegister: 'script-defer',
+      includeAssets: ['dp.jpg', 'icon.svg'],
       manifest: {
         id: '/',
         name: 'Ashutosh Singh — Portfolio',
@@ -88,7 +89,9 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,jpg}'],
+        globIgnores: ['**/og-card.png', '**/pwa-*.png', '**/apple-touch-icon.png'],
+        cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -126,7 +129,9 @@ export default defineConfig({
     }),
   ],
   build: {
+    target: 'es2022',
     cssCodeSplit: true,
+    sourcemap: false,
   },
   server: {
     port: 3000,

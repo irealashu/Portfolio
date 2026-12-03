@@ -46,7 +46,7 @@ const SystemTiltCard: React.FC<SystemTiltCardProps> = ({ system }) => {
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
         transition: 'transform 160ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
-      className="group relative rounded-2xl neu-surface p-6 flex flex-col overflow-hidden will-change-transform animate-gpu-fade-up"
+      className="group relative rounded-2xl neu-surface p-6 flex flex-col overflow-hidden"
     >
       {/* Subtle Light Sheen Glare (opacity transition only — GPU composited) */}
       <div
@@ -57,19 +57,19 @@ const SystemTiltCard: React.FC<SystemTiltCardProps> = ({ system }) => {
       />
 
       <div className="relative z-10">
-        <p className="font-mono text-xs font-medium text-[#5E6878] mb-1">
+        <p className="font-mono text-xs font-medium text-[#404A5A] mb-1">
           {system.gampCategory}
         </p>
 
-        <h3 className="font-display text-base sm:text-lg font-bold text-[#1D222B] mb-2.5">
+        <h3 className="font-display text-base sm:text-lg font-bold text-[#141921] mb-2.5">
           {system.name}
         </h3>
 
-        <p className="font-sans text-xs sm:text-sm text-[#4C5564] leading-relaxed mb-3.5">
+        <p className="font-sans text-xs sm:text-sm text-[#2F3745] leading-relaxed mb-3.5">
           {system.description}
         </p>
 
-        <ul className="space-y-1.5 font-sans text-xs sm:text-sm text-[#4C5564] list-disc pl-4 marker:text-[#667082]">
+        <ul className="space-y-1.5 font-sans text-xs sm:text-sm text-[#2F3745] list-disc pl-4 marker:text-[#3F4959]">
           {system.controlHighlights.map((item) => (
             <li key={item} className="leading-relaxed">
               {item}
@@ -95,13 +95,13 @@ export const Projects: React.FC = () => {
       className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
     >
       <div>
-        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#5E6878] mb-2">
+        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
           Validated Systems
         </span>
-        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D222B] mb-3">
+        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-3">
           Systems I&apos;ve Validated
         </h2>
-        <p className="font-sans text-sm sm:text-base text-[#4C5564] leading-relaxed max-w-2xl mb-6">
+        <p className="font-sans text-sm sm:text-base text-[#2F3745] leading-relaxed max-w-2xl mb-6">
           Here&apos;s a look at some of the 15+ lab and enterprise systems I&apos;ve qualified across pharma and advisory work.
         </p>
       </div>
@@ -120,10 +120,10 @@ export const Projects: React.FC = () => {
               type="button"
               aria-pressed={isActive}
               onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-2.5 rounded-xl font-mono text-xs transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${
+              className={`min-h-[44px] px-4 py-2.5 rounded-xl font-mono text-xs transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'neu-inset text-[#1D222B] font-semibold'
-                  : 'neu-btn text-[#555F70] font-medium hover:text-[#1D222B]'
+                  ? 'neu-inset text-[#141921] font-semibold'
+                  : 'neu-btn text-[#2F3745] font-medium hover:text-[#141921]'
               }`}
             >
               {category}

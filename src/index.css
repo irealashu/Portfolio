@@ -1,8 +1,26 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust: 103%;
+  ascent-override: 95%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust: 101%;
+  ascent-override: 96%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'DM Sans', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -15,7 +33,7 @@
   --neu-edge-light: rgba(255, 255, 255, 0.56);
   --neu-edge-subtle: rgba(255, 255, 255, 0.36);
   --custom-pointer-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 2.5L20.5 10.2L12.6 12.9L9.8 20.8L3.5 2.5Z' fill='%232B3340' stroke='%23FFFFFF' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
-  --custom-interactive-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 2.5L20.5 10.2L12.6 12.9L9.8 20.8L3.5 2.5Z' fill='%23181D25' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
+  --custom-interactive-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 2.5L20.5 10.2L12.6 12.9L9.8 20.8L3.5 2.5Z' fill='%23141921' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
 }
 
 /* Globally hide all scrollbars across every element and browser while preserving smooth scrolling */
@@ -85,7 +103,7 @@ body {
   overflow-x: hidden;
   overscroll-behavior-y: none;
   background-color: var(--neu-bg);
-  color: #1D222B;
+  color: #141921;
   font-family: var(--font-sans);
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
@@ -105,13 +123,13 @@ code, pre, .font-mono {
 }
 
 ::selection {
-  background-color: #2E3746;
+  background-color: #252C38;
   color: #FFFFFF;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #2E3746;
+  outline: 2px solid #252C38;
   outline-offset: 2px;
 }
 

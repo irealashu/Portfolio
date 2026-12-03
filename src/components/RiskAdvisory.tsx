@@ -10,12 +10,12 @@ import {
 import { EXPERTISE_ITEMS, EXECUTIVE_METRICS, ExpertiseItem } from '../data/portfolioData';
 
 const SERVICE_ICONS: Record<ExpertiseItem['iconName'], React.ReactNode> = {
-  shield: <ShieldCheck className="w-5 h-5 text-[#2E3746] stroke-[1.7]" />,
-  check: <FileCheck2 className="w-5 h-5 text-[#2E3746] stroke-[1.7]" />,
-  lock: <Lock className="w-5 h-5 text-[#2E3746] stroke-[1.7]" />,
-  database: <Database className="w-5 h-5 text-[#2E3746] stroke-[1.7]" />,
-  users: <Users className="w-5 h-5 text-[#2E3746] stroke-[1.7]" />,
-  server: <Server className="w-5 h-5 text-[#2E3746] stroke-[1.7]" />,
+  shield: <ShieldCheck className="w-5 h-5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />,
+  check: <FileCheck2 className="w-5 h-5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />,
+  lock: <Lock className="w-5 h-5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />,
+  database: <Database className="w-5 h-5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />,
+  users: <Users className="w-5 h-5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />,
+  server: <Server className="w-5 h-5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />,
 };
 
 export const RiskAdvisory: React.FC = () => {
@@ -25,10 +25,10 @@ export const RiskAdvisory: React.FC = () => {
       className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
     >
       <div>
-        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#5E6878] mb-2">
+        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
           Focus Areas
         </span>
-        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D222B] mb-8">
+        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-8">
           What I Work On
         </h2>
       </div>
@@ -38,17 +38,17 @@ export const RiskAdvisory: React.FC = () => {
         {EXPERTISE_ITEMS.map((item) => (
           <div
             key={item.id}
-            className="group rounded-2xl neu-surface p-6 text-center flex flex-col items-center transition-transform duration-200 ease-out hover:-translate-y-1 will-change-transform"
+            className="group rounded-2xl neu-surface p-6 text-center flex flex-col items-center transition-transform duration-200 ease-out hover:-translate-y-1"
           >
             <div className="w-12 h-12 rounded-full neu-icon-well flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-105">
               {SERVICE_ICONS[item.iconName]}
             </div>
 
-            <h3 className="font-display text-base font-bold text-[#1D222B] mb-2">
+            <h3 className="font-display text-base font-bold text-[#141921] mb-2">
               {item.title}
             </h3>
 
-            <p className="font-sans text-xs sm:text-sm text-[#4C5564] leading-relaxed">
+            <p className="font-sans text-xs sm:text-sm text-[#2F3745] leading-relaxed">
               {item.description}
             </p>
           </div>
@@ -62,10 +62,10 @@ export const RiskAdvisory: React.FC = () => {
             key={metric.label}
             className="flex flex-col items-center transition-transform duration-150 hover:-translate-y-0.5"
           >
-            <span className="font-display font-mono text-3xl sm:text-4xl font-bold tracking-tight text-[#1D222B] mb-1.5 tabular-nums">
+            <span className="font-display font-mono text-3xl sm:text-4xl font-bold tracking-tight text-[#141921] mb-1.5 tabular-nums">
               {metric.value}
             </span>
-            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#5E6878]">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#404A5A]">
               {metric.label}
             </span>
           </div>

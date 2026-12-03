@@ -21,14 +21,14 @@ export const TechStack: React.FC = () => {
         className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
       >
         <div>
-          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#5E6878] mb-2">
+          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
             Core Skills
           </span>
-          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D222B] mb-3">
+          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-3">
             Skills &amp; Deliverables
           </h2>
 
-          <p className="font-sans text-[15px] sm:text-base text-[#4C5564] leading-[1.75] max-w-3xl mb-8">
+          <p className="font-sans text-[15px] sm:text-base text-[#2F3745] leading-[1.75] max-w-3xl mb-8">
             The documents, assessments and controls I build and test every week across CSV and ITGC projects.
           </p>
         </div>
@@ -37,15 +37,15 @@ export const TechStack: React.FC = () => {
           {COMPETENCY_GROUPS.map((group) => (
             <div
               key={group.id}
-              className="rounded-2xl neu-surface p-6 sm:p-7 transition-transform duration-200 ease-out hover:-translate-y-1 will-change-transform"
+              className="rounded-2xl neu-surface p-6 sm:p-7 transition-transform duration-200 ease-out hover:-translate-y-1"
             >
-              <p className="font-mono text-xs font-medium text-[#5E6878] mb-1">
+              <p className="font-mono text-xs font-medium text-[#404A5A] mb-1">
                 {group.focus}
               </p>
-              <h3 className="font-display text-base sm:text-lg font-bold text-[#1D222B] mb-3.5">
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#141921] mb-3.5">
                 {group.category}
               </h3>
-              <ul className="space-y-2 font-sans text-xs sm:text-sm text-[#4C5564] list-disc pl-4 marker:text-[#667082]">
+              <ul className="space-y-2 font-sans text-xs sm:text-sm text-[#2F3745] list-disc pl-4 marker:text-[#3F4959]">
                 {group.deliverables.map((item) => (
                   <li key={item} className="leading-relaxed">
                     {item}
@@ -65,10 +65,10 @@ export const TechStack: React.FC = () => {
         className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
       >
         <div>
-          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#5E6878] mb-2">
+          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
             Academic Background
           </span>
-          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D222B] mb-8">
+          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-8">
             Education
           </h2>
         </div>
@@ -87,25 +87,25 @@ export const TechStack: React.FC = () => {
                     aria-expanded={isOpen}
                     onClick={() => toggleAccordion(item.id)}
                     className={`w-full flex items-center justify-between px-4 sm:px-5 py-3.5 rounded-xl text-left font-display text-sm sm:text-base font-bold cursor-pointer transition-transform duration-150 active:scale-[0.995] ${
-                      isOpen ? 'text-[#1D222B]' : 'text-[#3A4352]'
+                      isOpen ? 'text-[#141921]' : 'text-[#252C38]'
                     }`}
                   >
                     <span className="flex items-center gap-3.5 min-w-0">
                       <span className="w-10 h-10 rounded-full neu-icon-well flex items-center justify-center shrink-0">
-                        <GraduationCap className="w-4.5 h-4.5 text-[#2E3746] stroke-[1.7]" />
+                        <GraduationCap className="w-4.5 h-4.5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />
                       </span>
                       <span className="truncate sm:whitespace-normal">{item.degree}</span>
                     </span>
                     <div className="flex items-center gap-3 shrink-0 ml-2">
-                      <span className="hidden sm:inline-block font-mono text-xs font-medium text-[#5E6878]">
+                      <span className="hidden sm:inline-block font-mono text-xs font-medium text-[#404A5A]">
                         {item.period}
                       </span>
                       <span
                         className={`w-8 h-8 rounded-full neu-btn flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#1D222B]' : 'rotate-0 text-[#555F70]'
+                          isOpen ? 'rotate-180 text-[#141921]' : 'rotate-0 text-[#3F4959]'
                         }`}
                       >
-                        <ChevronDown className="w-4 h-4" />
+                        <ChevronDown className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
                   </button>
@@ -114,12 +114,12 @@ export const TechStack: React.FC = () => {
                 <div
                   className={`${
                     isOpen ? 'block' : 'hidden print:block'
-                  } mt-2 p-5 sm:p-6 rounded-xl neu-inset animate-gpu-fade-up`}
+                  } mt-2 p-5 sm:p-6 rounded-xl neu-inset`}
                 >
-                  <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#5E6878] mb-3">
+                  <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#404A5A] mb-3">
                     {item.institution} · {item.period}
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans text-sm text-[#4C5564] leading-relaxed">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans text-sm text-[#2F3745] leading-relaxed">
                     <p>{item.leftColumn}</p>
                     <p>{item.rightColumn}</p>
                   </div>
@@ -138,10 +138,10 @@ export const TechStack: React.FC = () => {
         className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
       >
         <div>
-          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#5E6878] mb-2">
+          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
             Experience
           </span>
-          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D222B] mb-8">
+          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-8">
             Work Experience
           </h2>
         </div>
@@ -150,7 +150,7 @@ export const TechStack: React.FC = () => {
           {CAREER_MILESTONES.map((milestone) => (
             <article
               key={milestone.organization}
-              className="rounded-2xl neu-surface p-6 sm:p-7 transition-transform duration-200 ease-out hover:-translate-y-1 will-change-transform"
+              className="rounded-2xl neu-surface p-6 sm:p-7 transition-transform duration-200 ease-out hover:-translate-y-1"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-4">
@@ -167,24 +167,24 @@ export const TechStack: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <h3 className="font-display text-base sm:text-lg font-bold text-[#1D222B] leading-snug">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#141921] leading-snug">
                       {milestone.role}
                     </h3>
-                    <p className="font-display text-sm font-semibold text-[#4C5564]">
+                    <p className="font-display text-sm font-semibold text-[#2F3745]">
                       {milestone.organization}
                     </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs font-medium text-[#5E6878] tabular-nums shrink-0">
+                <span className="font-mono text-xs font-medium text-[#404A5A] tabular-nums shrink-0">
                   {milestone.period} · {milestone.location}
                 </span>
               </div>
 
-              <p className="font-sans text-sm text-[#4C5564] leading-relaxed mb-3.5">
+              <p className="font-sans text-sm text-[#2F3745] leading-relaxed mb-3.5">
                 {milestone.summary}
               </p>
 
-              <ul className="space-y-1.5 font-sans text-xs sm:text-sm text-[#4C5564] list-disc pl-5 marker:text-[#667082]">
+              <ul className="space-y-1.5 font-sans text-xs sm:text-sm text-[#2F3745] list-disc pl-5 marker:text-[#3F4959]">
                 {milestone.highlights.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

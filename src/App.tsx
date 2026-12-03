@@ -2,12 +2,12 @@ import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { ArrowUp, CheckCircle2, WifiOff } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { RiskAdvisory } from './components/RiskAdvisory';
+import { TechStack } from './components/TechStack';
+import { Projects } from './components/Projects';
+import { Footer } from './components/Footer';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 
-const RiskAdvisory = lazy(() => import('./components/RiskAdvisory'));
-const TechStack = lazy(() => import('./components/TechStack'));
-const Projects = lazy(() => import('./components/Projects'));
-const Footer = lazy(() => import('./components/Footer'));
 const CustomCursor = lazy(() => import('./components/CustomCursor'));
 
 const SECTION_IDS = [
@@ -49,7 +49,6 @@ export const App: React.FC = () => {
     handleScroll();
 
     const visibleSections = new Map<string, IntersectionObserverEntry>();
-    const observed = new Set<string>();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -83,35 +82,16 @@ export const App: React.FC = () => {
       }
     );
 
-    const observeAvailableSections = () => {
-      for (const id of SECTION_IDS) {
-        if (observed.has(id)) continue;
-        const el = document.getElementById(id);
-        if (el) {
-          observer.observe(el);
-          observed.add(id);
-        }
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) {
+        observer.observe(el);
       }
-    };
-
-    observeAvailableSections();
-
-    const mainEl = document.getElementById('main-content');
-    const mutationObserver = new MutationObserver(() => {
-      observeAvailableSections();
-      if (observed.size === SECTION_IDS.length) {
-        mutationObserver.disconnect();
-      }
-    });
-
-    if (mainEl && observed.size < SECTION_IDS.length) {
-      mutationObserver.observe(mainEl, { childList: true, subtree: true });
     }
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       observer.disconnect();
-      mutationObserver.disconnect();
     };
   }, []);
 
@@ -160,7 +140,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#E0E5EC] text-[#1D222B] selection:bg-[#2E3746] selection:text-white antialiased">
+    <div className="min-h-dvh bg-[#E0E5EC] text-[#141921] selection:bg-[#252C38] selection:text-white antialiased">
       {/* Custom Cursor (Desktop mouse only — never loaded on mobile/touch) */}
       {isDesktopMouse && (
         <Suspense fallback={null}>
@@ -171,7 +151,7 @@ export const App: React.FC = () => {
       {/* Skip to Main Content Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#2E3746] focus:text-white focus:font-mono focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#252C38] focus:text-white focus:font-mono focus:text-xs focus:font-semibold"
       >
         Skip to content
       </a>
@@ -185,12 +165,10 @@ export const App: React.FC = () => {
           className="flex-1 min-w-0 pt-[calc(4rem+env(safe-area-inset-top))] lg:pt-0 pb-[env(safe-area-inset-bottom)]"
         >
           <Hero />
-          <Suspense fallback={<div className="min-h-[600px]" aria-hidden="true" />}>
-            <RiskAdvisory />
-            <TechStack />
-            <Projects />
-            <Footer onCopySuccess={triggerToast} />
-          </Suspense>
+          <RiskAdvisory />
+          <TechStack />
+          <Projects />
+          <Footer onCopySuccess={triggerToast} />
         </main>
       </div>
 
@@ -199,9 +177,9 @@ export const App: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl neu-raised text-[#1D222B] font-mono text-[11px] font-semibold animate-gpu-fade-up"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl neu-raised text-[#141921] font-mono text-[11px] font-semibold animate-gpu-fade-up"
         >
-          <WifiOff className="w-3.5 h-3.5 text-[#5E6878] shrink-0" />
+          <WifiOff className="w-3.5 h-3.5 text-[#3F4959] shrink-0" aria-hidden="true" />
           <span>Offline · Viewing cached copy</span>
         </div>
       )}
@@ -211,9 +189,9 @@ export const App: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl neu-raised text-[#1D222B] text-xs font-semibold animate-gpu-fade-up"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl neu-raised text-[#141921] text-xs font-semibold animate-gpu-fade-up"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#2E3746] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#252C38] shrink-0" aria-hidden="true" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -224,9 +202,9 @@ export const App: React.FC = () => {
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 w-12 h-12 inline-flex items-center justify-center rounded-full neu-btn text-[#1D222B] transition-transform duration-150 hover:scale-105 hover:-translate-y-0.5 active:scale-95 cursor-pointer animate-gpu-scale-in"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 w-12 h-12 inline-flex items-center justify-center rounded-full neu-btn text-[#141921] transition-transform duration-150 hover:scale-105 hover:-translate-y-0.5 active:scale-95 cursor-pointer animate-gpu-scale-in"
         >
-          <ArrowUp className="w-4 h-4" />
+          <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>
       )}
     </div>

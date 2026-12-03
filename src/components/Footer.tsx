@@ -99,16 +99,17 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
   return (
     <section
       id="contact"
+      aria-label="Contact"
       className="px-5 sm:px-10 lg:px-12 pt-10 pb-16 lg:pt-14 lg:pb-20"
     >
       <div>
-        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#5E6878] mb-2">
+        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
           Get in Touch
         </span>
-        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#1D222B] mb-3">
+        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-3">
           Contact
         </h2>
-        <p className="font-sans text-sm sm:text-base text-[#4C5564] leading-relaxed max-w-2xl mb-8">
+        <p className="font-sans text-sm sm:text-base text-[#2F3745] leading-relaxed max-w-2xl mb-8">
           Got a question about CSV, IT risk work or just want to connect? Drop me a note anytime.
         </p>
       </div>
@@ -119,26 +120,26 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
         <button
           type="button"
           onClick={copyEmailToClipboard}
-          className="w-full text-left flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 will-change-transform cursor-pointer group"
+          className="w-full text-left flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 cursor-pointer group"
         >
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-full neu-icon-well text-[#2E3746] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-              <Mail className="w-5 h-5 stroke-[1.7]" />
+            <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <Mail className="w-5 h-5 stroke-[1.7]" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#5E6878]">
+              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
                 Email (Tap to Copy)
               </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#1D222B] block truncate mt-0.5">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block truncate mt-0.5">
                 kshatriya205902@gmail.com
               </span>
             </div>
           </div>
-          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#3A4352]">
+          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#252C38]">
             {copiedEmail ? (
-              <Check className="w-4 h-4 text-[#1D222B]" />
+              <Check className="w-4 h-4 text-[#141921]" aria-hidden="true" />
             ) : (
-              <Copy className="w-4 h-4" />
+              <Copy className="w-4 h-4" aria-hidden="true" />
             )}
           </span>
         </button>
@@ -148,23 +149,23 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
           href="https://www.linkedin.com/in/irealashu/"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 will-change-transform group"
+          className="w-full flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 group"
         >
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-full neu-icon-well text-[#2E3746] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
               <LinkedinIcon className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#5E6878]">
+              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
                 LinkedIn Profile
               </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#1D222B] block truncate mt-0.5">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block truncate mt-0.5">
                 irealashu
               </span>
             </div>
           </div>
-          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#3A4352] group-hover:text-[#1D222B]">
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
+          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#252C38] group-hover:text-[#141921]">
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" aria-hidden="true" />
           </span>
         </a>
 
@@ -173,36 +174,36 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
           href="https://github.com/irealashu"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 will-change-transform group"
+          className="w-full flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 group"
         >
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-full neu-icon-well text-[#2E3746] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
               <GithubIcon className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#5E6878]">
+              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
                 Git Profile
               </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#1D222B] block truncate mt-0.5">
+              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block truncate mt-0.5">
                 irealashu
               </span>
             </div>
           </div>
-          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#3A4352] group-hover:text-[#1D222B]">
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" />
+          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#252C38] group-hover:text-[#141921]">
+            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" aria-hidden="true" />
           </span>
         </a>
 
         {/* 4. Location Card */}
-        <div className="w-full flex items-center gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 will-change-transform">
-          <div className="w-12 h-12 rounded-full neu-icon-well text-[#2E3746] flex items-center justify-center shrink-0">
-            <MapPin className="w-5 h-5 stroke-[1.7]" />
+        <div className="w-full flex items-center gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1">
+          <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0">
+            <MapPin className="w-5 h-5 stroke-[1.7]" aria-hidden="true" />
           </div>
           <div>
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#5E6878]">
+            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
               Location
             </span>
-            <p className="font-sans text-sm font-semibold text-[#1D222B] mt-0.5">
+            <p className="font-sans text-sm font-semibold text-[#141921] mt-0.5">
               Gurugram, Haryana · PwC India
             </p>
           </div>

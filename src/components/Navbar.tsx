@@ -81,12 +81,12 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
   return (
     <>
       {/* Mobile & Tablet Top Bar (extends seamlessly behind translucent standalone status bar) */}
-      <header className="lg:hidden fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] bg-[#E0E5EC]/94 backdrop-blur-xl shadow-[0_6px_16px_rgba(163,173,190,0.40)] border-b border-white/55 px-4">
+      <header className="lg:hidden fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] bg-[#E0E5EC] shadow-[0_6px_16px_rgba(163,173,190,0.40)] border-b border-white/55 px-4">
         <div className="h-16 flex items-center justify-between">
         <a
           href="#home"
           onClick={(e) => scrollToSection(e, '#home')}
-          className="flex items-center gap-3 min-w-0"
+          className="flex items-center gap-3 min-w-0 py-1"
         >
           <span className="p-0.5 rounded-full neu-avatar-ring shrink-0">
             <img
@@ -94,17 +94,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               alt="Ashutosh Singh"
               width={34}
               height={34}
-              fetchPriority="high"
               decoding="async"
               referrerPolicy="no-referrer"
               className="w-8.5 h-8.5 rounded-full object-cover"
             />
           </span>
           <div className="min-w-0">
-            <span className="block font-display text-sm font-bold text-[#1D222B] leading-tight truncate">
+            <span className="block font-display text-sm font-bold text-[#141921] leading-tight truncate">
               Ashutosh Singh
             </span>
-            <span className="block font-mono text-[10px] font-medium text-[#555F70] leading-tight truncate">
+            <span className="block font-mono text-[11px] font-medium text-[#3F4959] leading-tight truncate">
               Associate - PwC India
             </span>
           </div>
@@ -116,9 +115,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           aria-label="Toggle navigation drawer"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
-          className="w-10 h-10 inline-flex items-center justify-center rounded-xl neu-btn text-[#1D222B] transition-transform duration-150 active:scale-95 cursor-pointer shrink-0"
+          className="w-11 h-11 inline-flex items-center justify-center rounded-xl neu-btn text-[#141921] transition-transform duration-150 active:scale-95 cursor-pointer shrink-0"
         >
-          <Menu className="w-4.5 h-4.5" />
+          <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
         </div>
       </header>
@@ -126,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       {/* Dedicated Mobile Neumorphic Slide-Over Sheet */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-[60] flex justify-end bg-[#1D222B]/30 backdrop-blur-xs animate-gpu-fade-in"
+          className="lg:hidden fixed inset-0 z-[60] flex justify-end bg-[#141921]/30 backdrop-blur-xs animate-gpu-fade-in"
           onClick={() => setMobileOpen(false)}
         >
           <div
@@ -141,10 +140,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <div className="pt-[env(safe-area-inset-top)] px-5 shrink-0">
               <div className="flex items-center justify-between gap-3 h-16">
               <div className="min-w-0">
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#5E6878]">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#404A5A]">
                   Navigation
                 </p>
-                <p className="font-display text-sm font-bold text-[#1D222B] truncate">
+                <p className="font-display text-sm font-bold text-[#141921] truncate">
                   Ashutosh Singh
                 </p>
               </div>
@@ -152,9 +151,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation drawer"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-xl neu-btn text-[#1D222B] transition-transform duration-150 active:scale-95 cursor-pointer shrink-0"
+                className="w-11 h-11 inline-flex items-center justify-center rounded-xl neu-btn text-[#141921] transition-transform duration-150 active:scale-95 cursor-pointer shrink-0"
               >
-                <X className="w-4.5 h-4.5" />
+                <X className="w-5 h-5" aria-hidden="true" />
               </button>
               </div>
             </div>
@@ -178,22 +177,23 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                         href={link.href}
                         aria-current={isActive ? 'location' : undefined}
                         onClick={(e) => scrollToSection(e, link.href)}
-                        className={`flex items-center justify-between px-4 py-3 rounded-xl font-sans text-sm transition-transform duration-150 active:scale-98 ${
+                        className={`flex items-center justify-between min-h-[44px] px-4 py-3 rounded-xl font-sans text-sm transition-transform duration-150 active:scale-98 ${
                           isActive
-                            ? 'neu-inset text-[#1D222B] font-semibold'
-                            : 'text-[#555F70] font-medium hover:text-[#1D222B]'
+                            ? 'neu-inset text-[#141921] font-semibold'
+                            : 'text-[#2F3745] font-medium hover:text-[#141921]'
                         }`}
                       >
                         <span className="flex items-center gap-3">
                           <IconComponent
                             className={`w-4 h-4 shrink-0 ${
-                              isActive ? 'text-[#1D222B]' : 'text-[#667082]'
+                              isActive ? 'text-[#141921]' : 'text-[#3F4959]'
                             }`}
+                            aria-hidden="true"
                           />
                           <span>{link.label}</span>
                         </span>
                         {isActive && (
-                          <ChevronRight className="w-4 h-4 text-[#3A4352] shrink-0" />
+                          <ChevronRight className="w-4 h-4 text-[#252C38] shrink-0" aria-hidden="true" />
                         )}
                       </a>
                     </li>
@@ -209,10 +209,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 onInstalled={() => setMobileOpen(false)}
                 className="w-full mb-3.5"
               />
-              <p className="font-mono text-[11px] font-medium text-[#4C5564]">
+              <p className="font-mono text-[11px] font-medium text-[#2F3745]">
                 PwC India · Gurugram
               </p>
-              <p className="font-mono text-[10px] text-[#5E6878] mt-0.5">
+              <p className="font-mono text-[10px] text-[#404A5A] mt-0.5">
                 © {new Date().getFullYear()} Ashutosh Singh
               </p>
             </div>
@@ -221,17 +221,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
       )}
 
       {/* Desktop Left Sticky Neumorphic Rail */}
-      <aside className="hidden lg:flex flex-col justify-center w-[280px] xl:w-[300px] shrink-0 h-dvh sticky top-0 py-6 pl-6 pr-2 select-none">
-        <div className="neu-raised rounded-3xl flex flex-col items-center w-full text-center px-5 py-7 overflow-y-auto max-h-[calc(100dvh-3rem)] animate-gpu-fade-up">
+      <aside
+        aria-label="Profile sidebar"
+        className="hidden lg:flex flex-col justify-center w-[280px] xl:w-[300px] shrink-0 h-dvh sticky top-0 py-6 pl-6 pr-2 select-none"
+      >
+        <div className="neu-raised rounded-3xl flex flex-col items-center w-full text-center px-5 py-7 overflow-y-auto max-h-[calc(100dvh-3rem)]">
           {/* Top Profile Identity Block */}
           <div className="w-full flex flex-col items-center shrink-0">
-            <div className="relative mb-4 p-1.5 rounded-full neu-avatar-ring transition-transform duration-200 ease-out hover:scale-103 will-change-transform">
+            <div className="relative mb-4 p-1.5 rounded-full neu-avatar-ring transition-transform duration-200 ease-out hover:scale-103">
               <img
                 src="./dp.jpg"
                 alt="Ashutosh Singh"
-                width={84}
-                height={84}
-                fetchPriority="high"
+                width={80}
+                height={80}
                 decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-20 h-20 rounded-full object-cover"
@@ -240,19 +242,19 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 title="Verified Cyber & Digital Risk Practitioner"
                 className="absolute bottom-0.5 right-0.5 w-6 h-6 rounded-full neu-btn-accent text-white flex items-center justify-center ring-2 ring-[#E0E5EC]"
               >
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </div>
 
-            <p className="font-display text-lg xl:text-[19px] font-bold tracking-tight text-[#1D222B] leading-snug">
+            <p className="font-display text-lg xl:text-[19px] font-bold tracking-tight text-[#141921] leading-snug">
               Ashutosh Singh
             </p>
 
-            <p className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#4C5564] mt-1">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#2F3745] mt-1">
               Associate - PwC India
             </p>
 
-            <p className="font-mono text-[11px] text-[#5E6878] mt-0.5">
+            <p className="font-mono text-[11px] text-[#404A5A] mt-0.5">
               Cyber &amp; Digital Risk · Gurugram
             </p>
           </div>
@@ -278,14 +280,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                       onClick={(e) => scrollToSection(e, link.href)}
                       className={`flex items-center gap-3 w-full px-4 py-2.5 rounded-xl font-sans text-[13px] leading-tight transition-transform duration-150 ease-out hover:translate-x-0.5 active:scale-98 whitespace-nowrap ${
                         isActive
-                          ? 'neu-inset text-[#1D222B] font-semibold'
-                          : 'text-[#555F70] font-medium hover:text-[#1D222B]'
+                          ? 'neu-inset text-[#141921] font-semibold'
+                          : 'text-[#2F3745] font-medium hover:text-[#141921]'
                       }`}
                     >
                       <IconComponent
                         className={`w-4 h-4 shrink-0 stroke-[1.6] ${
-                          isActive ? 'text-[#1D222B]' : 'text-[#667082]'
+                          isActive ? 'text-[#141921]' : 'text-[#3F4959]'
                         }`}
+                        aria-hidden="true"
                       />
                       <span>{link.label}</span>
                     </a>
@@ -299,7 +302,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           <div className="w-full mt-5 shrink-0">
             <div className="neu-divider mb-4" />
             <PWAInstallButton className="w-full mb-3.5" />
-            <p className="font-mono text-[10px] text-[#5E6878]">
+            <p className="font-mono text-[10px] text-[#404A5A]">
               © {new Date().getFullYear()} Ashutosh Singh
             </p>
           </div>

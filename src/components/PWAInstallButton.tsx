@@ -35,9 +35,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           const accepted = await install();
           if (accepted) onInstalled?.();
         }}
-        className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#1D222B] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${className}`}
+        className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#141921] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${className}`}
       >
-        <Download className="w-3.5 h-3.5 text-[#2E3746] shrink-0" />
+        <Download className="w-3.5 h-3.5 text-[#252C38] shrink-0" aria-hidden="true" />
         <span>Install App</span>
       </button>
     );
@@ -49,15 +49,15 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#1D222B] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${className}`}
+          className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#141921] transition-transform duration-150 hover:-translate-y-0.5 active:scale-97 cursor-pointer whitespace-nowrap ${className}`}
         >
-          <Download className="w-3.5 h-3.5 text-[#2E3746] shrink-0" />
+          <Download className="w-3.5 h-3.5 text-[#252C38] shrink-0" aria-hidden="true" />
           <span>Install App</span>
         </button>
 
         {showIOSGuide && (
           <div
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#1D222B]/35 backdrop-blur-xs p-5 animate-gpu-fade-in"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-[#141921]/35 backdrop-blur-xs p-5 animate-gpu-fade-in"
             onClick={() => setShowIOSGuide(false)}
           >
             <div
@@ -70,7 +70,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <div className="flex items-center justify-between gap-3 mb-4">
                 <h3
                   id="ios-install-title"
-                  className="font-display text-base font-bold text-[#1D222B]"
+                  className="font-display text-base font-bold text-[#141921]"
                 >
                   Install on iPhone or iPad
                 </h3>
@@ -78,27 +78,27 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close install instructions"
-                  className="w-9 h-9 rounded-full neu-btn inline-flex items-center justify-center text-[#1D222B] cursor-pointer"
+                  className="w-11 h-11 rounded-full neu-btn inline-flex items-center justify-center text-[#141921] cursor-pointer"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
 
-              <ol className="space-y-2.5 font-sans text-sm text-[#4C5564] leading-relaxed">
+              <ol className="space-y-2.5 font-sans text-sm text-[#2F3745] leading-relaxed">
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[#1D222B] mt-0.5">1.</span>
+                  <span className="font-mono text-xs font-semibold text-[#141921] mt-0.5">1.</span>
                   <span>
                     Tap the{' '}
-                    <strong className="inline-flex items-center gap-1 text-[#1D222B] font-semibold">
-                      Share <Share className="w-3.5 h-3.5 inline" />
+                    <strong className="inline-flex items-center gap-1 text-[#141921] font-semibold">
+                      Share <Share className="w-3.5 h-3.5 inline" aria-hidden="true" />
                     </strong>{' '}
                     button in Safari.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs font-semibold text-[#1D222B] mt-0.5">2.</span>
+                  <span className="font-mono text-xs font-semibold text-[#141921] mt-0.5">2.</span>
                   <span>
-                    Scroll down and tap <strong className="text-[#1D222B] font-semibold">Add to Home Screen</strong>.
+                    Scroll down and tap <strong className="text-[#141921] font-semibold">Add to Home Screen</strong>.
                   </span>
                 </li>
               </ol>
@@ -106,7 +106,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-5 w-full py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#1D222B] cursor-pointer"
+                className="mt-5 w-full min-h-[44px] py-2.5 rounded-xl neu-btn font-mono text-xs font-semibold text-[#141921] cursor-pointer"
               >
                 Got it
               </button>
