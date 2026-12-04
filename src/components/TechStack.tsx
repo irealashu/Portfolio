@@ -1,202 +1,172 @@
-import React, { useState } from 'react';
-import { ChevronDown, GraduationCap } from 'lucide-react';
+import React from 'react';
+import { ChevronDown } from 'lucide-react';
 import {
   COMPETENCY_GROUPS,
   EDUCATION_ITEMS,
   CAREER_MILESTONES,
 } from '../data/portfolioData';
 
-export const TechStack: React.FC = () => {
-  const [openAccordionId, setOpenAccordionId] = useState<string>(EDUCATION_ITEMS[0].id);
-
-  const toggleAccordion = (id: string) => {
-    setOpenAccordionId((prev) => (prev === id ? '' : id));
-  };
-
+export const ExperienceSection: React.FC = () => {
   return (
-    <>
-      {/* 1. Skills & Deliverables Section (#skills) */}
-      <section
-        id="skills"
-        className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
-      >
-        <div>
-          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
-            Core Skills
-          </span>
-          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-3">
-            Skills &amp; Deliverables
-          </h2>
+    <section
+      id="experience"
+      className="py-12 sm:py-16 bg-[var(--md-sys-color-surface-low)] border-y border-[var(--md-sys-color-outline-variant)]"
+    >
+      <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
+        <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)] mb-8">
+          Work experience
+        </h2>
 
-          <p className="font-sans text-[15px] sm:text-base text-[#2F3745] leading-[1.75] max-w-3xl mb-8">
-            The documents, assessments and controls I build and test every week across CSV and ITGC projects.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {COMPETENCY_GROUPS.map((group) => (
-            <div
-              key={group.id}
-              className="rounded-2xl neu-surface p-6 sm:p-7 transition-transform duration-200 ease-out hover:-translate-y-1"
+        <div className="divide-y divide-[var(--md-sys-color-outline-variant)]">
+          {CAREER_MILESTONES.map((milestone, index) => (
+            <article
+              key={milestone.organization}
+              className={`grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4 md:gap-12 ${
+                index === 0 ? 'pb-8' : 'py-8 last:pb-0'
+              }`}
             >
-              <p className="font-mono text-xs font-medium text-[#404A5A] mb-1">
-                {group.focus}
-              </p>
-              <h3 className="font-display text-base sm:text-lg font-bold text-[#141921] mb-3.5">
-                {group.category}
-              </h3>
-              <ul className="space-y-2 font-sans text-xs sm:text-sm text-[#2F3745] list-disc pl-4 marker:text-[#3F4959]">
-                {group.deliverables.map((item) => (
-                  <li key={item} className="leading-relaxed">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              {/* Left Column: Period, Location & Company Logo */}
+              <div className="flex md:flex-col items-center md:items-start justify-between md:justify-start gap-3">
+                <img
+                  src={milestone.logoUrl}
+                  alt={`${milestone.organization} logo`}
+                  width={56}
+                  height={32}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-14 h-8 object-contain shrink-0 rounded-md bg-white p-0.5"
+                />
+                <div className="text-right md:text-left">
+                  <p className="font-sans text-[13px] font-semibold text-[var(--md-sys-color-on-surface)] tabular-nums">
+                    {milestone.period}
+                  </p>
+                  <p className="font-sans text-[13px] text-[var(--md-sys-color-on-surface-variant)]">
+                    {milestone.location}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Column: Role, Organization, Summary & Highlights */}
+              <div>
+                <h3 className="font-display text-base font-bold text-[var(--md-sys-color-on-surface)] leading-snug">
+                  {milestone.role}
+                </h3>
+                <p className="font-sans text-[15px] font-medium text-[var(--md-sys-color-primary)] mb-3">
+                  {milestone.organization}
+                </p>
+
+                <p className="font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed mb-3 max-w-[65ch]">
+                  {milestone.summary}
+                </p>
+
+                <ul className="space-y-1.5 font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] list-disc pl-5 marker:text-[var(--md-sys-color-primary)] max-w-[65ch]">
+                  {milestone.highlights.map((item) => (
+                    <li key={item} className="leading-relaxed">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+};
 
-        <div className="neu-divider mt-14" />
+export const SkillsAndEducationSection: React.FC = () => {
+  return (
+    <>
+      {/* Skills & Deliverables Section (#skills) */}
+      <section
+        id="skills"
+        className="py-12 sm:py-16"
+      >
+        <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
+          <div className="max-w-[64ch] mb-8">
+            <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)] mb-2.5">
+              Skills &amp; deliverables
+            </h2>
+            <p className="font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
+              The documents, assessments, and controls I build and test every week across CSV and ITGC projects.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+            {COMPETENCY_GROUPS.map((group) => (
+              <div
+                key={group.id}
+                className="pt-4 border-t border-[var(--md-sys-color-outline-variant)]"
+              >
+                <p className="font-sans text-[13px] font-medium text-[var(--md-sys-color-primary)] mb-1">
+                  {group.focus}
+                </p>
+                <h3 className="font-display text-base font-bold text-[var(--md-sys-color-on-surface)] mb-3">
+                  {group.category}
+                </h3>
+                <ul className="space-y-1.5 font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] list-disc pl-4 marker:text-[var(--md-sys-color-primary)]">
+                  {group.deliverables.map((item) => (
+                    <li key={item} className="leading-relaxed">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* 2. Education Accordion Section (#education) — VBSPU, Jaunpur */}
+      {/* Education Section (#education) */}
       <section
         id="education"
-        className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
+        className="py-12 sm:py-16 bg-[var(--md-sys-color-surface-low)] border-y border-[var(--md-sys-color-outline-variant)]"
       >
-        <div>
-          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
-            Academic Background
-          </span>
-          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-8">
+        <div className="max-w-[1080px] mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-12 items-start">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)]">
             Education
           </h2>
-        </div>
 
-        <div className="space-y-5">
-          {EDUCATION_ITEMS.map((item) => {
-            const isOpen = openAccordionId === item.id;
-            return (
-              <div
+          <div className="divide-y divide-[var(--md-sys-color-outline-variant)] border-y border-[var(--md-sys-color-outline-variant)]">
+            {EDUCATION_ITEMS.map((item, index) => (
+              <details
                 key={item.id}
-                className="rounded-2xl neu-surface p-2 sm:p-2.5"
+                open={index === 0}
+                className="py-1"
               >
-                <h3 className="m-0">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => toggleAccordion(item.id)}
-                    className={`w-full flex items-center justify-between px-4 sm:px-5 py-3.5 rounded-xl text-left font-display text-sm sm:text-base font-bold cursor-pointer transition-transform duration-150 active:scale-[0.995] ${
-                      isOpen ? 'text-[#141921]' : 'text-[#252C38]'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3.5 min-w-0">
-                      <span className="w-10 h-10 rounded-full neu-icon-well flex items-center justify-center shrink-0">
-                        <GraduationCap className="w-4.5 h-4.5 text-[#252C38] stroke-[1.7]" aria-hidden="true" />
-                      </span>
-                      <span className="leading-snug">{item.degree}</span>
+                <summary className="w-full flex items-center justify-between py-4 text-left font-sans text-[15px] font-bold text-[var(--md-sys-color-on-surface)] hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 cursor-pointer select-none">
+                  <span className="leading-snug pr-4">{item.degree}</span>
+                  <span className="flex items-center gap-3 shrink-0">
+                    <span className="hidden sm:inline-block font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] tabular-nums">
+                      {item.period}
                     </span>
-                    <div className="flex items-center gap-3 shrink-0 ml-2">
-                      <span className="hidden sm:inline-block font-mono text-xs font-medium text-[#404A5A]">
-                        {item.period}
-                      </span>
-                      <span
-                        className={`w-8 h-8 rounded-full neu-btn flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#141921]' : 'rotate-0 text-[#3F4959]'
-                        }`}
-                      >
-                        <ChevronDown className="w-4 h-4" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </button>
-                </h3>
+                    <ChevronDown className="disclosure-chevron w-4 h-4 text-[var(--md-sys-color-on-surface-variant)] transition-transform duration-200 shrink-0" aria-hidden="true" />
+                  </span>
+                </summary>
 
-                <div
-                  className={`${
-                    isOpen ? 'block' : 'hidden print:block'
-                  } mt-2 p-5 sm:p-6 rounded-xl neu-inset`}
-                >
-                  <p className="font-mono text-xs font-medium uppercase tracking-wider text-[#404A5A] mb-3">
+                <div className="pb-5 pt-1">
+                  <p className="font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] mb-2.5 tabular-nums">
                     {item.institution} · {item.period}
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans text-sm text-[#2F3745] leading-relaxed">
+                  <div className="space-y-2.5 font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed max-w-[64ch]">
                     <p>{item.leftColumn}</p>
                     <p>{item.rightColumn}</p>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              </details>
+            ))}
+          </div>
         </div>
-
-        <div className="neu-divider mt-14" />
-      </section>
-
-      {/* 3. Work Experience Section (#experience) */}
-      <section
-        id="experience"
-        className="px-5 sm:px-10 lg:px-12 py-10 lg:py-14"
-      >
-        <div>
-          <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
-            Experience
-          </span>
-          <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-8">
-            Work Experience
-          </h2>
-        </div>
-
-        <div className="space-y-6">
-          {CAREER_MILESTONES.map((milestone) => (
-            <article
-              key={milestone.organization}
-              className="rounded-2xl neu-surface p-6 sm:p-7 transition-transform duration-200 ease-out hover:-translate-y-1"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-20 h-12 rounded-xl bg-white/95 p-1.5 shadow-[inset_2px_2px_5px_rgba(163,173,190,0.34),inset_-2px_-2px_5px_rgba(255,255,255,0.92)] border border-white/80 flex items-center justify-center shrink-0">
-                    <img
-                      src={milestone.logoUrl}
-                      alt={`${milestone.organization} logo`}
-                      width={72}
-                      height={40}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-base sm:text-lg font-bold text-[#141921] leading-snug">
-                      {milestone.role}
-                    </h3>
-                    <p className="font-display text-sm font-semibold text-[#2F3745]">
-                      {milestone.organization}
-                    </p>
-                  </div>
-                </div>
-                <span className="font-mono text-xs font-medium text-[#404A5A] tabular-nums shrink-0">
-                  {milestone.period} · {milestone.location}
-                </span>
-              </div>
-
-              <p className="font-sans text-sm text-[#2F3745] leading-relaxed mb-3.5">
-                {milestone.summary}
-              </p>
-
-              <ul className="space-y-1.5 font-sans text-xs sm:text-sm text-[#2F3745] list-disc pl-5 marker:text-[#3F4959]">
-                {milestone.highlights.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <div className="neu-divider mt-14" />
       </section>
     </>
   );
 };
+
+export const TechStack: React.FC = () => (
+  <>
+    <ExperienceSection />
+    <SkillsAndEducationSection />
+  </>
+);
 
 export default TechStack;

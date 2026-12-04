@@ -66,7 +66,7 @@ export const EXECUTIVE_METRICS: ExecutiveMetric[] = [
   },
   {
     value: 'ALCOA++',
-    label: 'Data Integrity Focus',
+    label: 'Data Integrity',
   },
 ];
 
@@ -82,42 +82,42 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     id: 'cyber-risk',
     title: 'Cyber & IT Risk Advisory',
     description:
-      'I check IT General Controls, user access and change management for enterprise clients. Everything gets measured against ISO/IEC 27001 and the regulations they need to meet.',
+      'I test IT General Controls, user access, and change management for enterprise clients against ISO/IEC 27001 and applicable regulatory standards.',
     iconName: 'shield',
   },
   {
     id: 'csv-gamp5',
     title: 'Computerized System Validation',
     description:
-      'I write and run GAMP 5 (2nd Ed.) validation packages from start to finish. That covers URS, risk assessments, IQ/OQ/PQ test scripts, traceability matrices and summary reports.',
+      'I write and run GAMP 5 (2nd Ed.) validation packages from start to finish, covering URS, risk assessments, IQ/OQ/PQ test scripts, traceability matrices, and summary reports.',
     iconName: 'check',
   },
   {
     id: 'part11-annex11',
     title: '21 CFR Part 11 & EU Annex 11',
     description:
-      'Regulated lab and plant software needs tight guardrails. I test electronic signatures, password rules, session timeouts and record security so nothing slips through.',
+      'I configure and test electronic signatures, password policies, session timeouts, and record controls on regulated lab and plant software.',
     iconName: 'lock',
   },
   {
     id: 'alcoa-data',
     title: 'ALCOA++ Data Integrity',
     description:
-      'Good data has to stand up to tough questions during an inspection. I review audit trails, verify system clock sync and run periodic checks so electronic records stay solid.',
+      'I review audit trails, verify NTP clock sync, and run periodic reviews so electronic records hold up under regulatory inspection.',
     iconName: 'database',
   },
   {
     id: 'rbac-access',
     title: 'Access Controls & SoD',
     description:
-      'Too many teams still share logins or hand out admin rights too freely. I build role-based access matrices, separate IT Admin and QA/QC permissions and lock down local Windows data folders.',
+      'I build role-based access matrices, remove shared logins, separate IT Admin from QA/QC permissions, and lock down local Windows data folders.',
     iconName: 'users',
   },
   {
     id: 'audit-backup',
     title: 'Audit Support & Backups',
     description:
-      'When regulators walk in, I take them straight through the validation files. Behind the scenes, I also run routine database backup and restore drills to prove the data comes back cleanly.',
+      'I walk external auditors through validation files during inspections and run routine database backup and restore tests to confirm records recover cleanly.',
     iconName: 'server',
   },
 ];
@@ -130,7 +130,7 @@ export const COMPETENCY_GROUPS: CompetencyGroup[] = [
     deliverables: [
       'Validation Plans (VP) and User Requirements Specifications (URS)',
       'Functional Specifications (FS) and Functional Risk Assessments (FRA)',
-      'Writing and running IQ, OQ and PQ test protocols',
+      'Authoring and executing IQ, OQ, and PQ test protocols',
       'Requirements Traceability Matrices (RTM) and Validation Summary Reports (VSR)',
     ],
   },
@@ -140,31 +140,31 @@ export const COMPETENCY_GROUPS: CompetencyGroup[] = [
     focus: 'GxP & Information Security',
     deliverables: [
       'US FDA 21 CFR Part 11 for electronic records and signatures',
-      'EU GMP Annex 11 for computerised systems',
+      'EU GMP Annex 11 for computerized systems',
       'ALCOA+ / ALCOA++ data integrity checks and audit trail reviews',
-      'ISO/IEC 27001 controls and ICH Q1A (R2) stability rules',
+      'ISO/IEC 27001 controls and ICH Q1A (R2) stability guidelines',
     ],
   },
   {
     id: 'itgc-security',
     category: 'IT General Controls & Access',
-    focus: 'Hardening & Segregation of Duties',
+    focus: 'Access & Segregation of Duties',
     deliverables: [
-      'Role-Based Access Control (RBAC) matrices and regular access reviews',
-      'Keeping IT Admin and QA/QC permissions strictly separate (SoD)',
-      'Windows Group Policy (GPO) rules and NTFS folder locks',
-      'Change control, incident tracking and patch impact checks',
+      'Role-Based Access Control (RBAC) matrices and periodic access reviews',
+      'Segregation of Duties (SoD) between IT Admin and QA/QC roles',
+      'Windows Group Policy (GPO) hardening and NTFS folder permissions',
+      'Change control, incident tracking, and patch impact assessments',
     ],
   },
   {
     id: 'backup-continuity',
     category: 'Backups & Audit Readiness',
-    focus: 'Data Resilience & Inspections',
+    focus: 'Recovery & Inspections',
     deliverables: [
       'Automated SQL and flat-file backup schedules',
       'Routine backup restore drills and file integrity checks',
       'Store-and-forward buffer recovery and NTP clock sync',
-      'Periodic system reviews and hands-on regulatory audit support',
+      'Periodic system reviews and regulatory inspection support',
     ],
   },
 ];
@@ -176,9 +176,9 @@ export const EDUCATION_ITEMS: EducationAccordionItem[] = [
     institution: 'Veer Bahadur Singh Purvanchal University (VBSPU), Jaunpur',
     period: '2018 – 2020',
     leftColumn:
-      'My postgraduate work centered on analytical instruments, spectroscopy, chromatography and everyday lab quality practices.',
+      'Coursework focused on analytical instrumentation, spectroscopy, chromatography, and lab quality practices.',
     rightColumn:
-      'Knowing how instruments behave on the bench made it much easier later to connect lab operations with computerized data capture, electronic record rules and CSV.',
+      'Bench experience with analytical instruments made it straightforward to bridge lab workflows with electronic record compliance and CSV.',
   },
   {
     id: 'bsc-chem',
@@ -186,9 +186,9 @@ export const EDUCATION_ITEMS: EducationAccordionItem[] = [
     institution: 'Veer Bahadur Singh Purvanchal University (VBSPU), Jaunpur',
     period: '2015 – 2018',
     leftColumn:
-      'Studied Physics, Chemistry and Mathematics with a strong focus on quantitative analysis, lab safety and keeping accurate experimental records.',
+      'Studied Physics, Chemistry, and Mathematics with a focus on quantitative analysis, lab safety, and experimental recordkeeping.',
     rightColumn:
-      'Built the analytical and technical footing I leaned on during my early years in pharma Quality Control, stability testing and GxP compliance.',
+      'Built the technical foundation I used in early pharma Quality Control, stability testing, and GxP compliance roles.',
   },
 ];
 
@@ -200,11 +200,11 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     period: 'Mar 2026 – Present',
     location: 'Gurugram, Haryana',
     summary:
-      'I work with the Cyber & Digital Risk Advisory team on IT risk governance, IT General Controls (ITGC) and computerized system validation.',
+      'Work with the Cyber & Digital Risk Advisory practice on IT risk governance, IT General Controls (ITGC), and computerized system validation.',
     highlights: [
-      'Test IT general controls, user access and change workflows against ISO/IEC 27001 and regulatory rules.',
-      'Run GAMP 5 validation reviews across enterprise apps and regulated cloud platforms.',
-      'Write up control gaps in plain terms and work with client IT and quality teams to get them fixed.',
+      'Test IT general controls, user access, and change management workflows against ISO/IEC 27001 and regulatory requirements.',
+      'Conduct GAMP 5 validation reviews across enterprise applications and regulated cloud platforms.',
+      'Document control gaps clearly and work with client IT and quality teams on remediation.',
     ],
   },
   {
@@ -214,11 +214,11 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     period: 'Mar 2024 – Nov 2025',
     location: 'Roorkee, Uttarakhand',
     summary:
-      'Ran validation, qualification and data integrity controls for analytical lab software and plant systems.',
+      'Handled validation, qualification, and data integrity controls for analytical lab software and plant systems.',
     highlights: [
-      'Wrote and ran URS, Risk Assessment, IQ, OQ and PQ packages for Metrohm Tiamo 2.5, PerkinElmer Spectrum IR, Eurotherm Data Reviewer and eLogbook.',
-      'Built RBAC matrices, locked down Windows data folders and verified scheduled database backup and restore runs.',
-      'Walked external regulatory auditors through our CSV records and closed inspections with zero critical findings.',
+      'Authored and executed URS, Risk Assessment, IQ, OQ, and PQ packages for Metrohm Tiamo 2.5, PerkinElmer Spectrum IR, Eurotherm Data Reviewer, and eLogbook.',
+      'Built RBAC matrices, locked down Windows data folders, and verified scheduled database backup and restore runs.',
+      'Presented CSV documentation to external regulatory auditors and closed inspections with zero critical findings.',
     ],
   },
   {
@@ -228,10 +228,10 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     period: 'Feb 2023 – Jan 2024',
     location: 'Baddi, Himachal Pradesh',
     summary:
-      'Ran day-to-day analytical testing and stability studies for commercial pharma products under cGMP.',
+      'Executed routine analytical testing and stability studies for commercial pharma products under cGMP.',
     highlights: [
-      'Operated calibrated lab instruments and kept both electronic and paper batch records accurate.',
-      'Reviewed audit trails and followed GLP rules across stability chambers and chromatography setups.',
+      'Operated calibrated lab instruments and maintained electronic and paper batch records.',
+      'Reviewed audit trails and followed GLP procedures across stability chambers and chromatography systems.',
     ],
   },
   {
@@ -241,10 +241,10 @@ export const CAREER_MILESTONES: CareerMilestone[] = [
     period: 'Jan 2021 – Jan 2023',
     location: 'Baddi, Himachal Pradesh',
     summary:
-      'Started out in pharma Quality Control, handling routine instrument analysis, GxP paperwork and lab compliance.',
+      'Started in pharma Quality Control, handling routine instrument analysis, GxP documentation, and lab compliance.',
     highlights: [
-      'Ran assay testing, dissolution profiles and routine calibrations for commercial batches.',
-      'Checked raw analytical logs and stability data packages before they went to Quality Assurance for release.',
+      'Performed assay testing, dissolution profiles, and routine calibrations for commercial batches.',
+      'Verified raw analytical logs and stability data packages prior to Quality Assurance batch release.',
     ],
   },
 ];
@@ -256,11 +256,11 @@ export const VALIDATED_SYSTEMS: ValidatedSystemItem[] = [
     category: 'Chromatography & Titration',
     gampCategory: 'GAMP 5 Cat 4 · Client/Server',
     description:
-      'Qualified the client/server titration setup (URS, FRA, IQ, OQ and PQ) and checked 21 CFR Part 11 controls for its central SQL database.',
+      'Qualified the client/server titration setup (URS, FRA, IQ, OQ, and PQ) and verified 21 CFR Part 11 controls for its central SQL database.',
     controlHighlights: [
-      'Split System Admin, Method Developer and QC Analyst permissions into clean user groups',
-      'Checked that audit trails logged every method edit, manual re-integration and result sign-off',
-      'Tested automated SQL backups and restored full records from scratch',
+      'Separated System Admin, Method Developer, and QC Analyst permissions into distinct user groups',
+      'Verified audit trails logged every method edit, manual re-integration, and result sign-off',
+      'Tested automated SQL backups and full record restoration from scratch',
     ],
   },
   {
@@ -269,10 +269,10 @@ export const VALIDATED_SYSTEMS: ValidatedSystemItem[] = [
     category: 'Spectroscopy & Thermal',
     gampCategory: 'GAMP 5 Cat 4 · Enhanced Security',
     description:
-      'Validated Enhanced Security controls for FT-IR spectral runs, library matching and electronic signatures.',
+      'Validated Enhanced Security controls for FT-IR spectral runs, library matching, and electronic signatures.',
     controlHighlights: [
-      'Turned on mandatory reason-for-change prompts for baseline and ATR adjustments',
-      'Locked local Windows folders so nobody can rename or delete .sp spectral files',
+      'Enabled mandatory reason-for-change prompts for baseline and ATR adjustments',
+      'Locked local Windows folders to prevent renaming or deleting .sp spectral files',
       'Verified version control and checksum protection on reference spectral libraries',
     ],
   },
@@ -280,26 +280,26 @@ export const VALIDATED_SYSTEMS: ValidatedSystemItem[] = [
     id: 'eurotherm-reviewer',
     name: 'Eurotherm Data Reviewer',
     category: 'Enterprise & Governance',
-    gampCategory: 'GAMP 5 Cat 4 · Telemetry & EMS',
+    gampCategory: 'GAMP 5 Cat 4 · Environmental Monitoring',
     description:
-      'Qualified continuous temperature and humidity tracking for stability chambers, including full alarm logging.',
+      'Qualified continuous temperature and humidity monitoring for stability chambers, including alarm logging.',
     controlHighlights: [
-      'Tested store-and-forward buffer recovery to prove short network drops don\'t lose data',
-      'Checked high/low alarm limits, acknowledgment trails and electronic review sign-offs',
-      'Synced recorder clocks to central NTP servers so timestamps stay consistent',
+      'Tested store-and-forward buffer recovery to confirm short network drops do not lose data',
+      'Verified high/low alarm limits, acknowledgment trails, and electronic review sign-offs',
+      'Synced recorder clocks to central NTP servers to keep timestamps consistent',
     ],
   },
   {
     id: 'enterprise-elogbook',
     name: 'Enterprise eLogbook Platform',
     category: 'Enterprise & Governance',
-    gampCategory: 'GAMP 5 Cat 4/5 · Web Enterprise',
+    gampCategory: 'GAMP 5 Cat 4/5 · Web Application',
     description:
-      'Wrote URS, risk assessments and PQ test scripts to move paper lab and cleanroom logbooks onto a validated digital workflow.',
+      'Authored URS, risk assessments, and PQ test scripts to move paper lab and cleanroom logbooks onto a validated digital workflow.',
     controlHighlights: [
-      'Added interlock checks that stop runs on instruments with overdue calibration',
+      'Added interlock checks that block runs on instruments with overdue calibration',
       'Tested dual-signature (Performed By / Verified By) sign-offs and automatic timestamps',
-      'Ran negative tests for concurrent logins, required fields and audit trail filters',
+      'Ran negative tests for concurrent logins, required fields, and audit trail filters',
     ],
   },
   {
@@ -308,23 +308,23 @@ export const VALIDATED_SYSTEMS: ValidatedSystemItem[] = [
     category: 'Chromatography & Titration',
     gampCategory: 'GAMP 5 Cat 3/4 · Analytical QC',
     description:
-      'Built validation protocols, periodic reviews and data integrity controls for TOC, Karl Fischer and pH/Conductivity instruments.',
+      'Built validation protocols, periodic reviews, and data integrity controls for TOC, Karl Fischer, and pH/Conductivity instruments.',
     controlHighlights: [
       'Set up hybrid controls and locked print/PDF archival workflows for Category 3 instruments',
-      'Verified calibration linearity, system suitability lockouts and user role permissions',
-      'Closed periodic review gaps across audit trails and password rules',
+      'Verified calibration linearity, system suitability lockouts, and user role permissions',
+      'Closed periodic review gaps across audit trails and password policies',
     ],
   },
   {
     id: 'windows-itgc-infra',
-    name: 'Windows OS Hardening & RBAC Setup',
+    name: 'Windows OS Hardening & RBAC',
     category: 'Enterprise & Governance',
     gampCategory: 'ITGC & GxP Infrastructure',
     description:
-      'Hardened lab workstations across IT General Controls, stripping out shared local admin logins and locking down raw data folders.',
+      'Hardened lab workstations under IT General Controls, removing shared local admin logins and locking down raw data folders.',
     controlHighlights: [
-      'Used Windows GPO rules to block USB drives, clock changes and local file deletion',
-      'Separated IT Admin access from Quality Assurance reviewers so nobody checks their own work',
+      'Used Windows GPO rules to block USB drives, clock changes, and local file deletion',
+      'Separated IT Admin access from Quality Assurance reviewers so no user reviews their own work',
       'Ran routine backup restore drills and verified archived GxP database integrity',
     ],
   },

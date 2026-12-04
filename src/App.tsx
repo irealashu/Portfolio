@@ -1,23 +1,22 @@
-import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowUp, CheckCircle2, WifiOff } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { RiskAdvisory } from './components/RiskAdvisory';
-import { TechStack } from './components/TechStack';
+import { ExperienceSection, SkillsAndEducationSection } from './components/TechStack';
 import { Projects } from './components/Projects';
 import { Footer } from './components/Footer';
 import { useOnlineStatus } from './hooks/usePWAInstall';
-
-const CustomCursor = lazy(() => import('./components/CustomCursor'));
+import { useTheme } from './hooks/useTheme';
 
 const SECTION_IDS = [
   'home',
   'about',
+  'experience',
+  'work',
   'services',
   'skills',
   'education',
-  'experience',
-  'work',
   'contact',
 ];
 
@@ -27,13 +26,17 @@ export const App: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const isOnline = useOnlineStatus();
+  const { isDark, toggleTheme } = useTheme();
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+
+    const updateActiveSection = () => {
+      rafId = null;
       const scrollY = window.scrollY;
       setShowBackToTop(scrollY > 520);
 
-      if (scrollY < 120) {
+      if (scrollY < 100) {
         setActiveSection('home');
         return;
       }
@@ -42,56 +45,34 @@ export const App: React.FC = () => {
         window.innerHeight + scrollY >= document.documentElement.scrollHeight - 48;
       if (nearBottom) {
         setActiveSection('contact');
+        return;
+      }
+
+      const triggerOffset = window.innerWidth < 1024 ? 140 : 120;
+      let current = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= triggerOffset) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
       }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    const visibleSections = new Map<string, IntersectionObserverEntry>();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleSections.set(entry.target.id, entry);
-          } else {
-            visibleSections.delete(entry.target.id);
-          }
-        }
-
-        const nearBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
-        if (nearBottom) {
-          setActiveSection('contact');
-          return;
-        }
-
-        if (visibleSections.size > 0) {
-          const topMost = Array.from(visibleSections.values()).sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
-          )[0];
-          if (topMost?.target.id) {
-            setActiveSection(topMost.target.id);
-          }
-        }
-      },
-      {
-        rootMargin: '-18% 0px -55% 0px',
-        threshold: 0,
-      }
-    );
-
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el) {
-        observer.observe(el);
-      }
-    }
+    updateActiveSection();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, []);
 
@@ -100,26 +81,6 @@ export const App: React.FC = () => {
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);
       }
-    };
-  }, []);
-
-  const [isDesktopMouse, setIsDesktopMouse] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return (
-      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-      window.innerWidth >= 1024
-    );
-  });
-
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const sync = () => setIsDesktopMouse(mq.matches && window.innerWidth >= 1024);
-    sync();
-    mq.addEventListener('change', sync);
-    window.addEventListener('resize', sync, { passive: true });
-    return () => {
-      mq.removeEventListener('change', sync);
-      window.removeEventListener('resize', sync);
     };
   }, []);
 
@@ -140,69 +101,67 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[#E0E5EC] text-[#141921] selection:bg-[#252C38] selection:text-white antialiased">
-      {/* Custom Cursor (Desktop mouse only — never loaded on mobile/touch) */}
-      {isDesktopMouse && (
-        <Suspense fallback={null}>
-          <CustomCursor />
-        </Suspense>
-      )}
-
+    <div className="min-h-dvh bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-surface)] antialiased">
       {/* Skip to Main Content Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#252C38] focus:text-white focus:font-mono focus:text-xs focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--md-sys-color-primary)] focus:text-[var(--md-sys-color-on-primary)] focus:font-sans focus:text-[13px] focus:font-semibold"
       >
         Skip to content
       </a>
 
-      {/* Unified Neumorphic 2-Column Container */}
-      <div className="max-w-[1440px] w-full mx-auto flex flex-col lg:flex-row min-h-dvh">
-        <Navbar activeSection={activeSection} />
+      {/* Top Navigation & Full-Bleed Editorial Flow */}
+      <Navbar
+        activeSection={activeSection}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
+      />
 
-        <main
-          id="main-content"
-          className="flex-1 min-w-0 pt-[calc(4rem+env(safe-area-inset-top))] lg:pt-0 pb-[env(safe-area-inset-bottom)]"
-        >
-          <Hero />
-          <RiskAdvisory />
-          <TechStack />
-          <Projects />
-          <Footer onCopySuccess={triggerToast} />
-        </main>
-      </div>
+      <main
+        id="main-content"
+        className="w-full pb-[env(safe-area-inset-bottom)]"
+      >
+        <Hero />
+        <ExperienceSection />
+        <Projects />
+        <RiskAdvisory />
+        <SkillsAndEducationSection />
+        <Footer onCopySuccess={triggerToast} />
+      </main>
 
-      {/* Subtle Offline Notice (only shown when network disconnects) */}
+      {/* Offline Status Pill */}
       {!isOnline && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl neu-raised text-[#141921] font-mono text-[11px] font-semibold animate-gpu-fade-up"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl m3-card-elevated text-[var(--md-sys-color-on-surface)] font-sans text-[13px] font-semibold animate-gpu-fade-up"
         >
-          <WifiOff className="w-3.5 h-3.5 text-[#3F4959] shrink-0" aria-hidden="true" />
+          <WifiOff className="w-3.5 h-3.5 text-[var(--md-sys-color-on-surface-variant)] shrink-0" aria-hidden="true" />
           <span>Offline · Viewing cached copy</span>
         </div>
       )}
 
-      {/* Neumorphic Clipboard Toast */}
-      {toastMessage && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 px-5 py-3 rounded-2xl neu-raised text-[#141921] text-xs font-semibold animate-gpu-fade-up"
-        >
-          <CheckCircle2 className="w-4 h-4 text-[#252C38] shrink-0" aria-hidden="true" />
-          <span>{toastMessage}</span>
-        </div>
-      )}
+      {/* Persistent Live Region for Clipboard Snackbar */}
+      <div
+        role="status"
+        aria-live="polite"
+        className="fixed top-[calc(4.75rem+env(safe-area-inset-top))] lg:top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
+      >
+        {toastMessage && (
+          <div className="flex items-center gap-2.5 px-5 py-3 rounded-2xl m3-card-elevated text-[var(--md-sys-color-on-surface)] font-sans text-[13px] font-semibold animate-gpu-fade-up">
+            <CheckCircle2 className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+            <span>{toastMessage}</span>
+          </div>
+        )}
+      </div>
 
-      {/* Neumorphic Back to Top Button */}
+      {/* Material 3 FAB Back-to-Top Button */}
       {showBackToTop && (
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 w-12 h-12 inline-flex items-center justify-center rounded-full neu-btn text-[#141921] transition-transform duration-150 hover:scale-105 hover:-translate-y-0.5 active:scale-95 cursor-pointer animate-gpu-scale-in"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 w-12 h-12 inline-flex items-center justify-center rounded-2xl bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[var(--md-sys-color-outline-variant)] shadow-[var(--md-sys-elevation-2)] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-95 cursor-pointer animate-gpu-scale-in"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

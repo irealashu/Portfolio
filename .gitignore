@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.sim/
+.agent/
+.DS_Store
+*.local

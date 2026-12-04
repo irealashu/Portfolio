@@ -34,7 +34,7 @@ const copyTextWithFallback = async (text: string): Promise<boolean> => {
   }
 };
 
-const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -51,7 +51,7 @@ const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' 
   </svg>
 );
 
-const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+const GithubIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
   <svg
     viewBox="0 0 24 24"
     fill="none"
@@ -100,114 +100,105 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
     <section
       id="contact"
       aria-label="Contact"
-      className="px-5 sm:px-10 lg:px-12 pt-10 pb-16 lg:pt-14 lg:pb-20"
+      className="pt-12 pb-14 sm:pt-16 sm:pb-16"
     >
-      <div>
-        <span className="inline-block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#404A5A] mb-2">
-          Get in Touch
-        </span>
-        <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-tight text-[#141921] mb-3">
-          Contact
-        </h2>
-        <p className="font-sans text-sm sm:text-base text-[#2F3745] leading-relaxed max-w-2xl mb-8">
-          Got a question about CSV, IT risk work or just want to connect? Drop me a note anytime.
-        </p>
-      </div>
+      <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-12 items-start">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)]">
+            Contact
+          </h2>
 
-      {/* 2x2 Grid of Tactile Neumorphic Contact Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* 1. Direct Email (Tap to Copy) Card */}
-        <button
-          type="button"
-          onClick={copyEmailToClipboard}
-          className="w-full text-left flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 cursor-pointer group"
-        >
-          <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-              <Mail className="w-5 h-5 stroke-[1.7]" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
-                Email (Tap to Copy)
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block break-all sm:break-normal mt-0.5">
-                kshatriya205902@gmail.com
-              </span>
-            </div>
-          </div>
-          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#252C38]">
-            {copiedEmail ? (
-              <Check className="w-4 h-4 text-[#141921]" aria-hidden="true" />
-            ) : (
-              <Copy className="w-4 h-4" aria-hidden="true" />
-            )}
-          </span>
-        </button>
-
-        {/* 2. LinkedIn Card */}
-        <a
-          href="https://www.linkedin.com/in/irealashu/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 group"
-        >
-          <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-              <LinkedinIcon className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
-                LinkedIn Profile
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block truncate mt-0.5">
-                irealashu
-              </span>
-            </div>
-          </div>
-          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#252C38] group-hover:text-[#141921]">
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" aria-hidden="true" />
-          </span>
-        </a>
-
-        {/* 3. GitHub Profile Card */}
-        <a
-          href="https://github.com/irealashu"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-between gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-98 group"
-        >
-          <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
-              <GithubIcon className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
-                Git Profile
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-[#141921] block truncate mt-0.5">
-                irealashu
-              </span>
-            </div>
-          </div>
-          <span className="shrink-0 w-9 h-9 rounded-full neu-btn flex items-center justify-center text-[#252C38] group-hover:text-[#141921]">
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150" aria-hidden="true" />
-          </span>
-        </a>
-
-        {/* 4. Location Card */}
-        <div className="w-full flex items-center gap-4 p-5 rounded-2xl neu-surface transition-transform duration-200 ease-out hover:-translate-y-1">
-          <div className="w-12 h-12 rounded-full neu-icon-well text-[#252C38] flex items-center justify-center shrink-0">
-            <MapPin className="w-5 h-5 stroke-[1.7]" aria-hidden="true" />
-          </div>
           <div>
-            <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-[#404A5A]">
-              Location
-            </span>
-            <p className="font-sans text-sm font-semibold text-[#141921] mt-0.5">
-              Gurugram, Haryana · PwC India
+            <p className="font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed max-w-[64ch] mb-6">
+              Got a question about CSV, IT risk work, or just want to connect? Drop me a note anytime.
             </p>
+
+            {/* Clean Hairline-Separated Contact Directory */}
+            <div className="divide-y divide-[var(--md-sys-color-outline-variant)] border-y border-[var(--md-sys-color-outline-variant)]">
+              <button
+                type="button"
+                onClick={copyEmailToClipboard}
+                className="w-full text-left flex items-center justify-between gap-4 py-4 hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 cursor-pointer group"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
+                    <Mail className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+                    <span>Email</span>
+                  </span>
+                  <span className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 break-all sm:break-normal">
+                    kshatriya205902@gmail.com
+                  </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 font-sans text-[13px] text-[var(--md-sys-color-on-surface-variant)] shrink-0">
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-4 h-4 text-[var(--md-sys-color-primary)] animate-gpu-scale-in" aria-hidden="true" />
+                      <span className="hidden sm:inline text-[var(--md-sys-color-primary)]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-4 h-4" aria-hidden="true" />
+                      <span className="hidden sm:inline">Copy</span>
+                    </>
+                  )}
+                </span>
+              </button>
+
+              <a
+                href="https://www.linkedin.com/in/irealashu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-between gap-4 py-4 group"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
+                    <LinkedinIcon className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" />
+                    <span>LinkedIn</span>
+                  </span>
+                  <span className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 truncate">
+                    linkedin.com/in/irealashu
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[var(--md-sys-color-on-surface-variant)] group-hover:text-[var(--md-sys-color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://github.com/irealashu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-between gap-4 py-4 group"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
+                    <GithubIcon className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" />
+                    <span>GitHub</span>
+                  </span>
+                  <span className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 truncate">
+                    github.com/irealashu
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-[var(--md-sys-color-on-surface-variant)] group-hover:text-[var(--md-sys-color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" aria-hidden="true" />
+              </a>
+
+              <div className="w-full flex items-center justify-between gap-4 py-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
+                    <MapPin className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+                    <span>Location</span>
+                  </span>
+                  <p className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)]">
+                    Gurugram, Haryana, India
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <footer className="mt-14 pt-6 sm:pr-16 border-t border-[var(--md-sys-color-outline-variant)] flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[13px] text-[var(--md-sys-color-on-surface-variant)]">
+          <span>© {new Date().getFullYear()} Ashutosh Singh · irealashu.in</span>
+          <span>Cyber &amp; Digital Risk Advisory · CSV &amp; GxP Compliance</span>
+        </footer>
       </div>
     </section>
   );

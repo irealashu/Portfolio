@@ -7,8 +7,21 @@
     <meta name="description" content="Portfolio of Ashutosh Singh — Cyber &amp; Digital Risk Advisory at PwC India working on Computerized System Validation (CSV), GAMP 5, 21 CFR Part 11 and IT General Controls." />
     <meta name="keywords" content="Ashutosh Singh, irealashu, Cyber Risk Advisory, PwC India, Computerized System Validation, CSV, GAMP 5, 21 CFR Part 11, EU Annex 11, ALCOA++, IT GRC" />
     <meta name="author" content="Ashutosh Singh" />
-    <meta name="color-scheme" content="only light" />
-    <meta name="theme-color" content="#E0E5EC" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('color-scheme');
+          if (stored === 'light' || stored === 'dark') {
+            document.querySelector('meta[name="color-scheme"]').content = stored;
+          }
+          var isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.content = isDark ? '#0F131A' : '#F7F9FC';
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="theme-color" content="#F7F9FC" />
     <meta name="application-name" content="Ashutosh" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -44,24 +57,24 @@
     <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
-    <!-- Typography: Non-blocking Plus Jakarta Sans, DM Sans and JetBrains Mono -->
+    <!-- Typography: Plus Jakarta Sans & DM Sans (2-family system) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
       />
     </noscript>
 
@@ -131,7 +144,7 @@
     }
     </script>
 </head>
-<body class="bg-[#E0E5EC] text-[#141921] antialiased selection:bg-[#252C38] selection:text-white">
+<body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
 </body>

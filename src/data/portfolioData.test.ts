@@ -8,7 +8,7 @@ import {
   EDUCATION_ITEMS,
   CAREER_MILESTONES,
   VALIDATED_SYSTEMS,
-} from './portfolioData';
+} from './portfolioData.ts';
 
 test('executive metrics contain 4 core indicators', () => {
   assert.equal(EXECUTIVE_METRICS.length, 4);

@@ -21,79 +21,178 @@
 @theme {
   --font-display: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'DM Sans', 'DM Sans Fallback', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
+/* =========================================================
+   Material Design 3 Tonal Color Architecture (Light & Dark)
+   Follows light-dark() + prefers-color-scheme fallback + meta override
+   ========================================================= */
 :root {
-  color-scheme: only light;
-  --neu-bg: #E0E5EC;
-  --neu-shadow-dark: rgba(163, 173, 190, 0.60);
-  --neu-shadow-dark-soft: rgba(163, 173, 190, 0.48);
-  --neu-shadow-light: rgba(255, 255, 255, 0.88);
-  --neu-edge-light: rgba(255, 255, 255, 0.56);
-  --neu-edge-subtle: rgba(255, 255, 255, 0.36);
-  --custom-pointer-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 2.5L20.5 10.2L12.6 12.9L9.8 20.8L3.5 2.5Z' fill='%232B3340' stroke='%23FFFFFF' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
-  --custom-interactive-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3.5 2.5L20.5 10.2L12.6 12.9L9.8 20.8L3.5 2.5Z' fill='%23141921' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer;
-}
+  color-scheme: light dark;
 
-/* Globally hide all scrollbars across every element and browser while preserving smooth scrolling */
-*,
-*::before,
-*::after,
-html,
-body {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
+  /* Raw M3 Light Tokens (Cool Mineral Slate-Blue) */
+  --m3-bg-light: #F7F9FC;
+  --m3-surface-low-light: #EFF3F9;
+  --m3-surface-light: #E8EEF6;
+  --m3-surface-high-light: #E0E7F1;
+  --m3-surface-highest-light: #D5DFEC;
+  --m3-on-surface-light: #181C23;
+  --m3-on-surface-variant-light: #434B59;
+  --m3-primary-light: #1F4E8C;
+  --m3-on-primary-light: #FFFFFF;
+  --m3-primary-container-light: #D6E3FF;
+  --m3-on-primary-container-light: #001B3E;
+  --m3-secondary-container-light: #D8E2F2;
+  --m3-on-secondary-container-light: #13223A;
+  --m3-outline-light: #717987;
+  --m3-outline-variant-light: #CDD6E4;
+  --m3-elevation-1-light: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --m3-elevation-2-light: 0 6px 18px rgba(15, 23, 42, 0.08), 0 2px 5px rgba(15, 23, 42, 0.04);
 
-*::-webkit-scrollbar,
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  background: transparent !important;
-}
+  /* Raw M3 Dark Tokens (Deep Obsidian Slate + Luminous Sky Blue) */
+  --m3-bg-dark: #0F131A;
+  --m3-surface-low-dark: #151A23;
+  --m3-surface-dark: #1B212C;
+  --m3-surface-high-dark: #222A37;
+  --m3-surface-highest-dark: #2B3444;
+  --m3-on-surface-dark: #E4E9F2;
+  --m3-on-surface-variant-dark: #B5C0D0;
+  --m3-primary-dark: #A8C7FA;
+  --m3-on-primary-dark: #062E6F;
+  --m3-primary-container-dark: #1D3E73;
+  --m3-on-primary-container-dark: #D6E3FF;
+  --m3-secondary-container-dark: #27354C;
+  --m3-on-secondary-container-dark: #D6E3FF;
+  --m3-outline-dark: #8D96A7;
+  --m3-outline-variant-dark: #2D3646;
+  --m3-elevation-1-dark: 0 1px 3px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.22);
+  --m3-elevation-2-dark: 0 8px 24px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
 
-/* Apply custom cursor only on desktop/mouse devices (never on mobile/touch) */
-@media (hover: hover) and (pointer: fine) {
-  html,
-  body {
-    cursor: var(--custom-pointer-svg);
+  /* Default (Light) fallback for browsers without light-dark() */
+  --md-sys-color-background: var(--m3-bg-light);
+  --md-sys-color-surface-low: var(--m3-surface-low-light);
+  --md-sys-color-surface: var(--m3-surface-light);
+  --md-sys-color-surface-high: var(--m3-surface-high-light);
+  --md-sys-color-surface-highest: var(--m3-surface-highest-light);
+  --md-sys-color-on-surface: var(--m3-on-surface-light);
+  --md-sys-color-on-surface-variant: var(--m3-on-surface-variant-light);
+  --md-sys-color-primary: var(--m3-primary-light);
+  --md-sys-color-on-primary: var(--m3-on-primary-light);
+  --md-sys-color-primary-container: var(--m3-primary-container-light);
+  --md-sys-color-on-primary-container: var(--m3-on-primary-container-light);
+  --md-sys-color-secondary-container: var(--m3-secondary-container-light);
+  --md-sys-color-on-secondary-container: var(--m3-on-secondary-container-light);
+  --md-sys-color-outline: var(--m3-outline-light);
+  --md-sys-color-outline-variant: var(--m3-outline-variant-light);
+  --md-sys-elevation-1: var(--m3-elevation-1-light);
+  --md-sys-elevation-2: var(--m3-elevation-2-light);
+
+  @media (prefers-color-scheme: dark) {
+    --md-sys-color-background: var(--m3-bg-dark);
+    --md-sys-color-surface-low: var(--m3-surface-low-dark);
+    --md-sys-color-surface: var(--m3-surface-dark);
+    --md-sys-color-surface-high: var(--m3-surface-high-dark);
+    --md-sys-color-surface-highest: var(--m3-surface-highest-dark);
+    --md-sys-color-on-surface: var(--m3-on-surface-dark);
+    --md-sys-color-on-surface-variant: var(--m3-on-surface-variant-dark);
+    --md-sys-color-primary: var(--m3-primary-dark);
+    --md-sys-color-on-primary: var(--m3-on-primary-dark);
+    --md-sys-color-primary-container: var(--m3-primary-container-dark);
+    --md-sys-color-on-primary-container: var(--m3-on-primary-container-dark);
+    --md-sys-color-secondary-container: var(--m3-secondary-container-dark);
+    --md-sys-color-on-secondary-container: var(--m3-on-secondary-container-dark);
+    --md-sys-color-outline: var(--m3-outline-dark);
+    --md-sys-color-outline-variant: var(--m3-outline-variant-dark);
+    --md-sys-elevation-1: var(--m3-elevation-1-dark);
+    --md-sys-elevation-2: var(--m3-elevation-2-dark);
   }
 
-  a,
-  button,
-  input,
-  textarea,
-  select,
-  label,
-  [role="button"],
-  [role="tab"] {
-    cursor: var(--custom-interactive-svg);
+  @supports (color: light-dark(white, black)) {
+    --md-sys-color-background: light-dark(var(--m3-bg-light), var(--m3-bg-dark));
+    --md-sys-color-surface-low: light-dark(var(--m3-surface-low-light), var(--m3-surface-low-dark));
+    --md-sys-color-surface: light-dark(var(--m3-surface-light), var(--m3-surface-dark));
+    --md-sys-color-surface-high: light-dark(var(--m3-surface-high-light), var(--m3-surface-high-dark));
+    --md-sys-color-surface-highest: light-dark(var(--m3-surface-highest-light), var(--m3-surface-highest-dark));
+    --md-sys-color-on-surface: light-dark(var(--m3-on-surface-light), var(--m3-on-surface-dark));
+    --md-sys-color-on-surface-variant: light-dark(var(--m3-on-surface-variant-light), var(--m3-on-surface-variant-dark));
+    --md-sys-color-primary: light-dark(var(--m3-primary-light), var(--m3-primary-dark));
+    --md-sys-color-on-primary: light-dark(var(--m3-on-primary-light), var(--m3-on-primary-dark));
+    --md-sys-color-primary-container: light-dark(var(--m3-primary-container-light), var(--m3-primary-container-dark));
+    --md-sys-color-on-primary-container: light-dark(var(--m3-on-primary-container-light), var(--m3-on-primary-container-dark));
+    --md-sys-color-secondary-container: light-dark(var(--m3-secondary-container-light), var(--m3-secondary-container-dark));
+    --md-sys-color-on-secondary-container: light-dark(var(--m3-on-secondary-container-light), var(--m3-on-secondary-container-dark));
+    --md-sys-color-outline: light-dark(var(--m3-outline-light), var(--m3-outline-dark));
+    --md-sys-color-outline-variant: light-dark(var(--m3-outline-variant-light), var(--m3-outline-variant-dark));
   }
 
-  html.custom-cursor-active,
-  html.custom-cursor-active body,
-  html.custom-cursor-active *,
-  html.custom-cursor-active a,
-  html.custom-cursor-active button,
-  html.custom-cursor-active input,
-  html.custom-cursor-active textarea,
-  html.custom-cursor-active select,
-  html.custom-cursor-active [role="button"],
-  html.custom-cursor-active [role="tab"] {
-    cursor: none !important;
+  /* Reflect <meta name="color-scheme"> manual toggle override */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --md-sys-elevation-1: var(--m3-elevation-1-dark);
+    --md-sys-elevation-2: var(--m3-elevation-2-dark);
   }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+    --md-sys-elevation-1: var(--m3-elevation-1-light);
+    --md-sys-elevation-2: var(--m3-elevation-2-light);
+  }
+
+  accent-color: var(--md-sys-color-primary);
+  scrollbar-color: var(--md-sys-color-outline-variant) transparent;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
-  background-color: var(--neu-bg);
+  background-color: var(--md-sys-color-background);
   overscroll-behavior-y: none;
+  scrollbar-width: thin;
   -webkit-tap-highlight-color: transparent;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Native details/summary disclosure animation */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] > summary .disclosure-chevron {
+  transform: rotate(180deg);
+  color: var(--md-sys-color-primary);
+}
+
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size 240ms cubic-bezier(0.22, 1, 0.36, 1), content-visibility 240ms allow-discrete;
+  }
+}
+
+section[id] {
+  scroll-margin-top: calc(4.5rem + env(safe-area-inset-top));
 }
 
 body {
@@ -102,20 +201,26 @@ body {
   padding: 0;
   overflow-x: hidden;
   overscroll-behavior-y: none;
-  background-color: var(--neu-bg);
-  color: #141921;
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
   font-family: var(--font-sans);
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .m3-header-bar {
+    transition:
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 160ms ease-out;
+  }
 }
 
-code, pre, .font-mono {
-  font-family: var(--font-mono);
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
 }
 
 .tabular-nums {
@@ -123,107 +228,312 @@ code, pre, .font-mono {
 }
 
 ::selection {
-  background-color: #252C38;
-  color: #FFFFFF;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #252C38;
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
 
 /* =========================================================
-   Monochromatic Dove-Silver Neumorphism Primitives
-   Inspired by soft matte sculpted single-material extrusions
+   Material Design 3 Editorial Surface & Control Primitives
    ========================================================= */
-
-/* Standard extruded card surface (same base tone as canvas) */
-.neu-surface {
-  background: linear-gradient(145deg, #E5E9F0, #DCE1E9);
-  box-shadow:
-    8px 8px 16px var(--neu-shadow-dark-soft),
-    -8px -8px 16px var(--neu-shadow-light);
-  border: 1px solid var(--neu-edge-light);
+.m3-card-elevated {
+  background-color: var(--md-sys-color-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: var(--md-sys-elevation-2);
 }
 
-/* Pronounced extruded hero / feature / panel block */
-.neu-raised {
-  background: linear-gradient(145deg, #E6EAF1, #DBE0E8);
-  box-shadow:
-    12px 12px 24px var(--neu-shadow-dark),
-    -12px -12px 24px var(--neu-shadow-light);
-  border: 1px solid var(--neu-edge-light);
+.m3-header-bar {
+  background-color: var(--md-sys-color-background);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
-/* Concave recessed groove for active nav items, trays & metric troughs */
-.neu-inset {
-  background: #DCE1E9;
-  box-shadow:
-    inset 4px 4px 8px var(--neu-shadow-dark-soft),
-    inset -4px -4px 8px var(--neu-shadow-light);
-  border: 1px solid var(--neu-edge-subtle);
+.m3-btn-primary {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease-out;
 }
 
-/* Tighter sculpted icon housing */
-.neu-icon-well {
-  background: linear-gradient(145deg, #E6EAF1, #DBE0E8);
-  box-shadow:
-    4px 4px 9px rgba(163, 173, 190, 0.50),
-    -4px -4px 9px rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.60);
+.m3-btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 
-/* Raised tactile button / switch */
-.neu-btn {
-  background: linear-gradient(145deg, #E7EBF2, #DCE1E9);
-  box-shadow:
-    5px 5px 10px var(--neu-shadow-dark-soft),
-    -5px -5px 10px var(--neu-shadow-light);
-  border: 1px solid var(--neu-edge-light);
+.m3-btn-primary:active {
+  transform: scale(0.98);
 }
 
-.neu-btn:active {
-  background: #DCE1E9;
-  box-shadow:
-    inset 3px 3px 7px var(--neu-shadow-dark-soft),
-    inset -3px -3px 7px var(--neu-shadow-light);
+.m3-btn-tonal {
+  background-color: var(--md-sys-color-surface-low);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease-out,
+    border-color 160ms ease-out;
 }
 
-/* Sculpted dark-graphite focal control (high-contrast monochrome accent) */
-.neu-btn-accent {
-  background: linear-gradient(145deg, #3A4352, #252C38);
-  box-shadow:
-    5px 5px 12px rgba(96, 108, 128, 0.36),
-    -4px -4px 10px rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.m3-btn-tonal:hover {
+  background-color: var(--md-sys-color-surface-high);
+  border-color: var(--md-sys-color-outline);
 }
 
-/* Sculpted double-bevel circular portrait frame */
-.neu-avatar-ring {
-  background: linear-gradient(145deg, #EDF0F5, #D5DCE6);
-  box-shadow:
-    8px 8px 16px var(--neu-shadow-dark),
-    -8px -8px 16px var(--neu-shadow-light);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+.m3-btn-tonal:active {
+  transform: scale(0.97);
 }
 
-/* Subtle embossed hairline groove divider */
-.neu-divider {
-  height: 2px;
-  background: linear-gradient(
-    to bottom,
-    rgba(163, 173, 190, 0.38),
-    rgba(255, 255, 255, 0.88)
-  );
+.m3-divider {
+  height: 1px;
+  background-color: var(--md-sys-color-outline-variant);
+}
+
+/* =========================================================
+   Compact Day / Night Sky Pill Switcher (52x26)
+   ========================================================= */
+.sky-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 52px;
+  height: 26px;
   border-radius: 9999px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow:
+    inset 0 1.5px 4px rgba(0, 0, 0, 0.28),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease-out;
 }
 
-/* Strictly GPU-composited animations (transform & opacity only) */
+.sky-switch:active {
+  transform: scale(0.95);
+}
+
+.sky-switch-day-bg,
+.sky-switch-night-bg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sky-switch-day-bg {
+  background: linear-gradient(180deg, #4388C4 0%, #6FAAD8 100%);
+  opacity: 1;
+}
+
+.sky-switch.is-dark .sky-switch-day-bg {
+  opacity: 0;
+}
+
+.sky-switch-night-bg {
+  background: linear-gradient(180deg, #131823 0%, #1F2735 100%);
+  opacity: 0;
+}
+
+.sky-switch.is-dark .sky-switch-night-bg {
+  opacity: 1;
+}
+
+.sky-switch-sun-halo {
+  position: absolute;
+  display: block;
+  left: -10px;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.26) 0 38%,
+    rgba(255, 255, 255, 0.12) 38% 60%,
+    rgba(255, 255, 255, 0.05) 60% 80%,
+    transparent 80%
+  );
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out;
+}
+
+.sky-switch.is-dark .sky-switch-sun-halo {
+  transform: translate(14px, -50%);
+  opacity: 0;
+}
+
+.sky-switch-moon-halo {
+  position: absolute;
+  display: block;
+  right: -10px;
+  top: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  transform: translate(-10px, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14) 0 38%,
+    rgba(255, 255, 255, 0.07) 38% 60%,
+    rgba(255, 255, 255, 0.03) 60% 80%,
+    transparent 80%
+  );
+  opacity: 0;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out;
+}
+
+.sky-switch.is-dark .sky-switch-moon-halo {
+  transform: translate(0, -50%);
+  opacity: 1;
+}
+
+.sky-switch-clouds-back,
+.sky-switch-clouds-front {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
+.sky-switch.is-dark .sky-switch-clouds-back {
+  transform: translate3d(8px, 10px, 0);
+  opacity: 0;
+}
+
+.sky-switch.is-dark .sky-switch-clouds-front {
+  transform: translate3d(10px, 12px, 0);
+  opacity: 0;
+}
+
+.sky-switch-stars {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scale(0.92);
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease-out;
+}
+
+.sky-switch.is-dark .sky-switch-stars {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Springy Sun -> Moon Thumb */
+.sky-switch-thumb {
+  position: relative;
+  display: block;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  border-radius: 9999px;
+  transform: translate3d(0, 0, 0);
+  transition: transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  box-shadow:
+    0 1.5px 4px rgba(12, 18, 28, 0.34),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+
+.sky-switch.is-dark .sky-switch-thumb {
+  transform: translate3d(26px, 0, 0);
+}
+
+.sky-switch-sun,
+.sky-switch-moon {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 9999px;
+  transition:
+    opacity 220ms ease-out,
+    transform 380ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.sky-switch-sun {
+  background: radial-gradient(circle at 32% 30%, #FFE066 0%, #FFC312 58%, #EE9B00 100%);
+  box-shadow:
+    inset -1.5px -1.5px 3px rgba(190, 110, 0, 0.35),
+    inset 1.5px 1.5px 2.5px rgba(255, 250, 210, 0.68);
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.sky-switch.is-dark .sky-switch-sun {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.sky-switch-moon {
+  background: radial-gradient(circle at 35% 30%, #EFF3F9 0%, #D2DAE6 62%, #B8C2D1 100%);
+  box-shadow:
+    inset -1.5px -1.5px 3px rgba(72, 84, 102, 0.32),
+    inset 1.5px 1.5px 2.5px rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transform: rotate(-90deg);
+}
+
+.sky-switch.is-dark .sky-switch-moon {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+.sky-switch-crater {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  background-color: #9DA8B9;
+  box-shadow: inset 0 0.75px 1px rgba(58, 68, 84, 0.35);
+}
+
+.sky-switch-crater-1 {
+  width: 4px;
+  height: 4px;
+  top: 3px;
+  left: 9.5px;
+}
+
+.sky-switch-crater-2 {
+  width: 6px;
+  height: 6px;
+  top: 8.5px;
+  left: 3.5px;
+}
+
+.sky-switch-crater-3 {
+  width: 3.5px;
+  height: 3.5px;
+  bottom: 3.5px;
+  right: 3.5px;
+}
+
+/* =========================================================
+   GPU-Composited Entrance & Microinteraction Animations
+   ========================================================= */
 @keyframes gpuFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -263,31 +573,56 @@ button:focus-visible {
 }
 
 .animate-gpu-fade-up {
-  animation: gpuFadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: gpuFadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-gpu-scale-in {
-  animation: gpuScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: gpuScaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-gpu-fade-in {
-  animation: gpuFadeIn 0.2s ease-out both;
-  will-change: opacity;
+  animation: gpuFadeIn 0.18s ease-out both;
 }
 
 .animate-gpu-slide-right {
-  animation: gpuSlideInRight 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: gpuSlideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-gpu-fade-up,
   .animate-gpu-scale-in,
   .animate-gpu-fade-in,
-  .animate-gpu-slide-right {
+  .animate-gpu-slide-right,
+  .sky-switch,
+  .sky-switch-day-bg,
+  .sky-switch-night-bg,
+  .sky-switch-sun-halo,
+  .sky-switch-moon-halo,
+  .sky-switch-clouds-back,
+  .sky-switch-clouds-front,
+  .sky-switch-stars,
+  .sky-switch-thumb,
+  .sky-switch-sun,
+  .sky-switch-moon,
+  .m3-btn-primary,
+  .m3-btn-tonal {
     animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Forced Colors / Windows High Contrast compatibility */
+@media (forced-colors: active) {
+  .m3-card-elevated,
+  .m3-btn-primary,
+  .m3-btn-tonal,
+  .sky-switch {
+    border: 1px solid CanvasText;
+    box-shadow: none;
   }
 }
 
@@ -304,7 +639,6 @@ button:focus-visible {
     color: #0F172A !important;
     border-color: #CBD5E1 !important;
     box-shadow: none !important;
-    cursor: auto !important;
   }
 
   h1,
@@ -326,7 +660,7 @@ button:focus-visible {
   aside,
   header,
   nav,
-  [data-testid="custom-cursor"],
+  .sky-switch,
   button[aria-label="Scroll back to top"],
   button[aria-label="Toggle navigation drawer"] {
     display: none !important;
