@@ -26,7 +26,7 @@ export const App: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const isOnline = useOnlineStatus();
-  const { isDark, toggleTheme } = useTheme();
+  const { themeId, activeTheme, setTheme } = useTheme();
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -101,20 +101,21 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-[var(--md-sys-color-background)] text-[var(--md-sys-color-on-surface)] antialiased">
+    <div className="min-h-dvh text-[var(--clay-text)] antialiased">
       {/* Skip to Main Content Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[var(--md-sys-color-primary)] focus:text-[var(--md-sys-color-on-primary)] focus:font-sans focus:text-[13px] focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-2xl focus:clay-btn-accent focus:font-sans focus:text-[13px] focus:font-semibold"
       >
         Skip to content
       </a>
 
-      {/* Top Navigation & Full-Bleed Editorial Flow */}
+      {/* Top Navigation & Claymorphism Flow */}
       <Navbar
         activeSection={activeSection}
-        isDark={isDark}
-        onToggleTheme={toggleTheme}
+        themeId={themeId}
+        activeTheme={activeTheme}
+        onSelectTheme={setTheme}
       />
 
       <main
@@ -134,9 +135,9 @@ export const App: React.FC = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl m3-card-elevated text-[var(--md-sys-color-on-surface)] font-sans text-[13px] font-semibold animate-gpu-fade-up"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-2xl clay-popover text-[var(--clay-text)] font-sans text-[13px] font-semibold animate-gpu-fade-up"
         >
-          <WifiOff className="w-3.5 h-3.5 text-[var(--md-sys-color-on-surface-variant)] shrink-0" aria-hidden="true" />
+          <WifiOff className="w-3.5 h-3.5 text-[var(--clay-text-muted)] shrink-0" aria-hidden="true" />
           <span>Offline · Viewing cached copy</span>
         </div>
       )}
@@ -148,20 +149,20 @@ export const App: React.FC = () => {
         className="fixed top-[calc(4.75rem+env(safe-area-inset-top))] lg:top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"
       >
         {toastMessage && (
-          <div className="flex items-center gap-2.5 px-5 py-3 rounded-2xl m3-card-elevated text-[var(--md-sys-color-on-surface)] font-sans text-[13px] font-semibold animate-gpu-fade-up">
-            <CheckCircle2 className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 px-5 py-3 rounded-2xl clay-popover text-[var(--clay-text)] font-sans text-[13px] font-semibold animate-gpu-fade-up">
+            <CheckCircle2 className="w-4 h-4 text-[var(--clay-accent)] shrink-0" aria-hidden="true" />
             <span>{toastMessage}</span>
           </div>
         )}
       </div>
 
-      {/* Material 3 FAB Back-to-Top Button */}
+      {/* Claymorphism FAB Back-to-Top Button */}
       {showBackToTop && (
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 w-12 h-12 inline-flex items-center justify-center rounded-2xl bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] border border-[var(--md-sys-color-outline-variant)] shadow-[var(--md-sys-elevation-2)] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:scale-95 cursor-pointer animate-gpu-scale-in"
+          className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 z-40 w-12 h-12 inline-flex items-center justify-center rounded-2xl clay-fab cursor-pointer animate-gpu-scale-in"
         >
           <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>

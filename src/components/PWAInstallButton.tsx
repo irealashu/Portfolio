@@ -33,9 +33,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           const accepted = await install();
           if (accepted) onInstalled?.();
         }}
-        className={`inline-flex items-center justify-center gap-2 rounded-full m3-btn-tonal font-sans font-semibold cursor-pointer whitespace-nowrap ${sizeClasses} ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-2xl clay-btn font-sans font-semibold cursor-pointer whitespace-nowrap ${sizeClasses} ${className}`}
       >
-        <Download className="w-3.5 h-3.5 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+        <Download className="w-3.5 h-3.5 text-[var(--clay-accent)] shrink-0" aria-hidden="true" />
         <span>Install App</span>
       </button>
     );
@@ -47,9 +47,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           type="button"
           onClick={() => dialogRef.current?.showModal()}
-          className={`inline-flex items-center justify-center gap-2 rounded-full m3-btn-tonal font-sans font-semibold cursor-pointer whitespace-nowrap ${sizeClasses} ${className}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-2xl clay-btn font-sans font-semibold cursor-pointer whitespace-nowrap ${sizeClasses} ${className}`}
         >
-          <Download className="w-3.5 h-3.5 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+          <Download className="w-3.5 h-3.5 text-[var(--clay-accent)] shrink-0" aria-hidden="true" />
           <span>Install App</span>
         </button>
 
@@ -65,12 +65,12 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         >
           <div
             ref={cardRef}
-            className="w-full max-w-sm rounded-3xl m3-card-elevated p-6 text-left animate-gpu-scale-in"
+            className="w-full max-w-sm rounded-[28px] clay-popover p-6 text-left animate-gpu-scale-in"
           >
             <div className="flex items-center justify-between gap-3 mb-4">
               <h2
                 id="ios-install-title"
-                className="font-display text-base font-bold text-[var(--md-sys-color-on-surface)]"
+                className="font-display text-base font-bold text-[var(--clay-text)]"
               >
                 Install on iPhone or iPad
               </h2>
@@ -78,27 +78,27 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 type="button"
                 onClick={() => dialogRef.current?.close()}
                 aria-label="Close install instructions"
-                className="w-11 h-11 rounded-full m3-btn-tonal inline-flex items-center justify-center cursor-pointer"
+                className="w-11 h-11 rounded-2xl clay-btn inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <ol className="space-y-2.5 font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
+            <ol className="space-y-2.5 font-sans text-[15px] text-[var(--clay-text-muted)] leading-relaxed">
               <li className="flex items-start gap-2.5">
-                <span className="font-sans text-[13px] font-semibold text-[var(--md-sys-color-primary)] mt-0.5 tabular-nums">1.</span>
+                <span className="font-sans text-[13px] font-semibold text-[var(--clay-accent)] mt-0.5 tabular-nums">1.</span>
                 <span>
                   Tap the{' '}
-                  <strong className="inline-flex items-center gap-1 text-[var(--md-sys-color-on-surface)] font-semibold">
+                  <strong className="inline-flex items-center gap-1 text-[var(--clay-text)] font-semibold">
                     Share <Share className="w-3.5 h-3.5 inline" aria-hidden="true" />
                   </strong>{' '}
                   button in Safari.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="font-sans text-[13px] font-semibold text-[var(--md-sys-color-primary)] mt-0.5 tabular-nums">2.</span>
+                <span className="font-sans text-[13px] font-semibold text-[var(--clay-accent)] mt-0.5 tabular-nums">2.</span>
                 <span>
-                  Scroll down and tap <strong className="text-[var(--md-sys-color-on-surface)] font-semibold">Add to Home Screen</strong>.
+                  Scroll down and tap <strong className="text-[var(--clay-text)] font-semibold">Add to Home Screen</strong>.
                 </span>
               </li>
             </ol>
@@ -106,7 +106,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="mt-5 w-full min-h-[44px] py-2.5 rounded-full m3-btn-tonal font-sans text-[13px] font-semibold cursor-pointer"
+              className="mt-5 w-full min-h-[44px] py-2.5 rounded-2xl clay-btn-accent font-sans text-[13px] font-semibold cursor-pointer"
             >
               Got it
             </button>

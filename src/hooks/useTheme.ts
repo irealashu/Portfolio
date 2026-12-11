@@ -1,81 +1,178 @@
 import { useState, useEffect, useCallback } from 'react';
 
-export type ColorScheme = 'light' | 'dark';
+export type ThemeId =
+  | 'cloud-sky'
+  | 'sage-clay'
+  | 'warm-apricot'
+  | 'midnight-cobalt'
+  | 'obsidian-pine'
+  | 'velvet-dusk';
 
-const STORAGE_KEY = 'color-scheme';
+export type ThemeMode = 'light' | 'dark';
+
+export interface ThemeDefinition {
+  id: ThemeId;
+  name: string;
+  mode: ThemeMode;
+  bg: string;
+  surface: string;
+  accent: string;
+}
+
+export const THEMES: readonly ThemeDefinition[] = [
+  {
+    id: 'cloud-sky',
+    name: 'Cloud Sky',
+    mode: 'light',
+    bg: '#EBF1F9',
+    surface: '#F8FBFF',
+    accent: '#1B539B',
+  },
+  {
+    id: 'sage-clay',
+    name: 'Sage Clay',
+    mode: 'light',
+    bg: '#EAF1EC',
+    surface: '#F7FBF8',
+    accent: '#1A6345',
+  },
+  {
+    id: 'warm-apricot',
+    name: 'Warm Apricot',
+    mode: 'light',
+    bg: '#F5ECE5',
+    surface: '#FFFBF8',
+    accent: '#A63E1E',
+  },
+  {
+    id: 'midnight-cobalt',
+    name: 'Midnight Cobalt',
+    mode: 'dark',
+    bg: '#111622',
+    surface: '#1D2538',
+    accent: '#89B8FF',
+  },
+  {
+    id: 'obsidian-pine',
+    name: 'Obsidian Pine',
+    mode: 'dark',
+    bg: '#101A16',
+    surface: '#1B2A24',
+    accent: '#72DBAD',
+  },
+  {
+    id: 'velvet-dusk',
+    name: 'Velvet Dusk',
+    mode: 'dark',
+    bg: '#191420',
+    surface: '#272032',
+    accent: '#F4B084',
+  },
+] as const;
+
+export const LIGHT_THEMES = THEMES.filter((t) => t.mode === 'light');
+export const DARK_THEMES = THEMES.filter((t) => t.mode === 'dark');
+
+const STORAGE_KEY = 'portfolio-theme';
+const LEGACY_STORAGE_KEY = 'color-scheme';
+const THEME_MAP = new Map<ThemeId, ThemeDefinition>(THEMES.map((t) => [t.id, t]));
+
+const isThemeId = (value: string | null): value is ThemeId =>
+  value !== null && THEME_MAP.has(value as ThemeId);
 
 const getSystemPrefersDark = (): boolean =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-const getStoredScheme = (): ColorScheme | null => {
+const getStoredThemeId = (): ThemeId | null => {
   try {
     const val = window.localStorage.getItem(STORAGE_KEY);
-    return val === 'light' || val === 'dark' ? val : null;
+    if (isThemeId(val)) return val;
+    const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (legacy === 'dark') return 'midnight-cobalt';
+    if (legacy === 'light') return 'cloud-sky';
+    return null;
   } catch {
     return null;
   }
 };
 
-const syncMetaTags = (override: ColorScheme | null, resolvedDark: boolean) => {
+const resolveInitialThemeId = (): ThemeId => {
+  if (typeof window === 'undefined') return 'cloud-sky';
+  const stored = getStoredThemeId();
+  if (stored) return stored;
+  return getSystemPrefersDark() ? 'midnight-cobalt' : 'cloud-sky';
+};
+
+const applyThemeToDocument = (themeId: ThemeId) => {
+  const theme = THEME_MAP.get(themeId) ?? THEMES[0];
+  document.documentElement.dataset.theme = theme.id;
+
   const colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (colorSchemeMeta) {
-    colorSchemeMeta.content = override ?? 'light dark';
+    colorSchemeMeta.content = theme.mode;
   }
+
   const themeColorMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (themeColorMeta) {
-    themeColorMeta.content = resolvedDark ? '#0F131A' : '#F7F9FC';
+    themeColorMeta.content = theme.bg;
   }
 };
 
 export function useTheme() {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    const stored = getStoredScheme();
-    return stored ? stored === 'dark' : getSystemPrefersDark();
-  });
+  const [themeId, setThemeId] = useState<ThemeId>(resolveInitialThemeId);
+
+  const activeTheme = THEME_MAP.get(themeId) ?? THEMES[0];
+
+  useEffect(() => {
+    applyThemeToDocument(themeId);
+  }, [themeId]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
 
-    const syncFromEnvironment = () => {
-      const stored = getStoredScheme();
-      const dark = stored ? stored === 'dark' : mq.matches;
-      setIsDark(dark);
-      syncMetaTags(stored, dark);
+    const handleSystemChange = () => {
+      if (!getStoredThemeId()) {
+        const nextId: ThemeId = mq.matches ? 'midnight-cobalt' : 'cloud-sky';
+        setThemeId(nextId);
+        applyThemeToDocument(nextId);
+      }
     };
 
-    syncFromEnvironment();
-    mq.addEventListener('change', syncFromEnvironment);
-    window.addEventListener('storage', syncFromEnvironment);
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY && isThemeId(event.newValue)) {
+        setThemeId(event.newValue);
+        applyThemeToDocument(event.newValue);
+      }
+    };
+
+    mq.addEventListener('change', handleSystemChange);
+    window.addEventListener('storage', handleStorage);
 
     return () => {
-      mq.removeEventListener('change', syncFromEnvironment);
-      window.removeEventListener('storage', syncFromEnvironment);
+      mq.removeEventListener('change', handleSystemChange);
+      window.removeEventListener('storage', handleStorage);
     };
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setIsDark((prevDark) => {
-      const target: ColorScheme = prevDark ? 'light' : 'dark';
-      const systemScheme: ColorScheme = getSystemPrefersDark() ? 'dark' : 'light';
-      const nextOverride: ColorScheme | null = target === systemScheme ? null : target;
-
-      try {
-        if (nextOverride) {
-          window.localStorage.setItem(STORAGE_KEY, nextOverride);
-        } else {
-          window.localStorage.removeItem(STORAGE_KEY);
-        }
-      } catch {
-        // Ignore storage errors in restricted browsing contexts
+  const setTheme = useCallback((nextId: ThemeId) => {
+    setThemeId(nextId);
+    applyThemeToDocument(nextId);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextId);
+      const nextTheme = THEME_MAP.get(nextId);
+      if (nextTheme) {
+        window.localStorage.setItem(LEGACY_STORAGE_KEY, nextTheme.mode);
       }
-
-      const resolvedDark = target === 'dark';
-      syncMetaTags(nextOverride, resolvedDark);
-      return resolvedDark;
-    });
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
   }, []);
 
-  return { isDark, toggleTheme };
+  return {
+    themeId,
+    activeTheme,
+    isDark: activeTheme.mode === 'dark',
+    setTheme,
+  };
 }

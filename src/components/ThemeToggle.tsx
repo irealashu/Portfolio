@@ -1,90 +1,164 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Check, Moon, Palette, Sun } from 'lucide-react';
+import {
+  DARK_THEMES,
+  LIGHT_THEMES,
+  ThemeDefinition,
+  ThemeId,
+} from '../hooks/useTheme';
 
 interface ThemeToggleProps {
-  isDark: boolean;
-  onToggle: () => void;
+  themeId: ThemeId;
+  activeTheme: ThemeDefinition;
+  onSelectTheme: (id: ThemeId) => void;
   className?: string;
 }
 
-/**
- * Compact (52x26) tactile Day/Night pill switcher with sun/clouds and moon/stars microinteractions.
- */
+const ThemeOptionRow: React.FC<{
+  theme: ThemeDefinition;
+  isSelected: boolean;
+  onSelect: (id: ThemeId) => void;
+}> = ({ theme, isSelected, onSelect }) => (
+  <button
+    type="button"
+    role="menuitemradio"
+    aria-checked={isSelected}
+    onClick={() => onSelect(theme.id)}
+    className={`w-full min-h-[42px] px-3 py-2 rounded-2xl flex items-center justify-between gap-2.5 text-left font-sans text-[13px] cursor-pointer transition-all duration-150 ${
+      isSelected
+        ? 'clay-inset font-semibold text-[var(--clay-accent)]'
+        : 'text-[var(--clay-text)] font-medium hover:bg-[var(--clay-surface-soft)]'
+    }`}
+  >
+    <span className="flex items-center gap-2.5 min-w-0">
+      <span
+        aria-hidden="true"
+        className="w-5 h-5 rounded-full clay-swatch-orb shrink-0 inline-flex items-center justify-center border border-white/40"
+        style={{
+          background: `linear-gradient(135deg, ${theme.surface} 0%, ${theme.bg} 46%, ${theme.accent} 46%, ${theme.accent} 100%)`,
+        }}
+      />
+      <span className="truncate">{theme.name}</span>
+    </span>
+    {isSelected && (
+      <Check
+        className="w-4 h-4 text-[var(--clay-accent)] shrink-0 animate-gpu-scale-in"
+        aria-hidden="true"
+      />
+    )}
+  </button>
+);
+
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({
-  isDark,
-  onToggle,
+  themeId,
+  activeTheme,
+  onSelectTheme,
   className = '',
 }) => {
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
+
+  const handleSelect = (id: ThemeId) => {
+    onSelectTheme(id);
+    setOpen(false);
+  };
+
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={isDark}
-      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      onClick={onToggle}
-      className={`sky-switch ${isDark ? 'is-dark' : 'is-light'} ${className}`}
-    >
-      {/* Day Sky Gradient, Halo & Clouds */}
-      <span className="sky-switch-day-bg" aria-hidden="true">
-        <span className="sky-switch-sun-halo" />
-        <svg
-          viewBox="0 0 52 26"
-          className="sky-switch-clouds-back"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M12 26C12 22.8 14.5 20.2 17.8 20.2C18.8 20.2 19.8 20.5 20.6 21C21.8 18.4 24.4 16.6 27.4 16.6C29.2 16.6 30.8 17.3 32 18.4C33.6 14.4 37.5 11.6 42 11.6C43.6 11.6 45 12 46.3 12.6C47.5 8.8 50.6 6 54 6V26H12Z"
-            fill="#CEE3F5"
-            fillOpacity="0.92"
-          />
-        </svg>
-        <svg
-          viewBox="0 0 52 26"
-          className="sky-switch-clouds-front"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M17 26C17 23.5 19 21.5 21.5 21.5C22.5 21.5 23.5 21.9 24.3 22.5C25.4 20.1 27.8 18.4 30.6 18.4C32.5 18.4 34.2 19.2 35.4 20.5C36.9 17.6 39.8 15.6 43.2 15.6C45 15.6 46.6 16.1 48 17C49.2 13 52 10.2 55 10.2V26H17Z"
-            fill="#FFFFFF"
-          />
-        </svg>
-      </span>
+    <div ref={containerRef} className={`relative ${className}`}>
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-label={`Change theme (current: ${activeTheme.name})`}
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-controls="clay-theme-menu"
+        className="h-10 px-3 sm:px-3.5 rounded-2xl clay-btn inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-[var(--clay-text)] cursor-pointer shrink-0 whitespace-nowrap"
+      >
+        <span
+          aria-hidden="true"
+          className="w-4 h-4 rounded-full clay-swatch-orb shrink-0 border border-white/50"
+          style={{
+            background: `linear-gradient(135deg, ${activeTheme.surface} 0%, ${activeTheme.surface} 45%, ${activeTheme.accent} 45%, ${activeTheme.accent} 100%)`,
+          }}
+        />
+        <span className="hidden sm:inline">{activeTheme.name}</span>
+        <Palette className="w-3.5 h-3.5 text-[var(--clay-text-muted)] shrink-0" aria-hidden="true" />
+      </button>
 
-      {/* Night Sky Gradient, Lunar Halo & Stars */}
-      <span className="sky-switch-night-bg" aria-hidden="true">
-        <span className="sky-switch-moon-halo" />
-        <svg
-          viewBox="0 0 52 26"
-          className="sky-switch-stars"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+      {open && (
+        <div
+          id="clay-theme-menu"
+          role="menu"
+          aria-label="Choose color theme"
+          className="absolute right-0 top-[calc(100%+10px)] w-60 max-w-[calc(100vw-2rem)] rounded-[24px] clay-popover p-3 z-50 origin-top-right animate-gpu-scale-in"
         >
-          <path
-            d="M12.5 6L13.2 8L15.2 8.7L13.2 9.4L12.5 11.4L11.8 9.4L9.8 8.7L11.8 8L12.5 6Z"
-            fill="#F1F5FB"
-          />
-          <path
-            d="M23.5 11.5L24 13L25.5 13.5L24 14L23.5 15.5L23 14L21.5 13.5L23 13L23.5 11.5Z"
-            fill="#F1F5FB"
-          />
-          <circle cx="8" cy="13.5" r="0.85" fill="#E3EAF4" />
-          <circle cx="11" cy="19.5" r="0.75" fill="#C9D3E3" />
-          <circle cx="18" cy="17.5" r="0.8" fill="#DCE4F0" />
-          <circle cx="20" cy="8.5" r="0.7" fill="#C9D3E3" />
-        </svg>
-      </span>
+          <div className="mb-2.5">
+            <div className="flex items-center gap-1.5 px-2.5 pb-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
+              <Sun className="w-3.5 h-3.5 text-[var(--clay-accent)]" aria-hidden="true" />
+              <span>Light Themes</span>
+            </div>
+            <div className="space-y-1">
+              {LIGHT_THEMES.map((theme) => (
+                <ThemeOptionRow
+                  key={theme.id}
+                  theme={theme}
+                  isSelected={themeId === theme.id}
+                  onSelect={handleSelect}
+                />
+              ))}
+            </div>
+          </div>
 
-      {/* Tactile Sliding Sun / Moon Thumb */}
-      <span className="sky-switch-thumb" aria-hidden="true">
-        <span className="sky-switch-sun" />
-        <span className="sky-switch-moon">
-          <span className="sky-switch-crater sky-switch-crater-1" />
-          <span className="sky-switch-crater sky-switch-crater-2" />
-          <span className="sky-switch-crater sky-switch-crater-3" />
-        </span>
-      </span>
-    </button>
+          <div
+            className="h-px my-2.5 mx-2 bg-[var(--clay-divider)]"
+            aria-hidden="true"
+          />
+
+          <div>
+            <div className="flex items-center gap-1.5 px-2.5 pb-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
+              <Moon className="w-3.5 h-3.5 text-[var(--clay-accent)]" aria-hidden="true" />
+              <span>Dark Themes</span>
+            </div>
+            <div className="space-y-1">
+              {DARK_THEMES.map((theme) => (
+                <ThemeOptionRow
+                  key={theme.id}
+                  theme={theme}
+                  isSelected={themeId === theme.id}
+                  onSelect={handleSelect}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

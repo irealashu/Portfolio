@@ -2,11 +2,13 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ThemeToggle } from './ThemeToggle';
+import { ThemeDefinition, ThemeId } from '../hooks/useTheme';
 
 interface NavbarProps {
   activeSection: string;
-  isDark: boolean;
-  onToggleTheme: () => void;
+  themeId: ThemeId;
+  activeTheme: ThemeDefinition;
+  onSelectTheme: (id: ThemeId) => void;
 }
 
 const NAV_LINKS = [
@@ -21,8 +23,9 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
-  isDark,
-  onToggleTheme,
+  themeId,
+  activeTheme,
+  onSelectTheme,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -71,36 +74,40 @@ export const Navbar: React.FC<NavbarProps> = ({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const element = document.getElementById(id);
     if (element) {
-      const y = element.getBoundingClientRect().top + window.scrollY - 72;
+      const y = element.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top: Math.max(0, y), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     }
   };
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-200 ${
+      className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-200 ${
         scrolled
-          ? 'bg-[var(--md-sys-color-background)]/92 backdrop-blur-md border-b border-[var(--md-sys-color-outline-variant)]'
+          ? 'clay-header-bar'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-[1080px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1080px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
         {/* Appears only after scrolling past the Hero h1 to avoid double names */}
         <a
           href="#home"
           onClick={(e) => scrollToSection(e, '#home')}
           aria-hidden={!scrolled}
           tabIndex={scrolled ? 0 : -1}
-          className={`font-display text-base font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)] hover:text-[var(--md-sys-color-primary)] transition-opacity duration-200 shrink-0 ${
+          className={`font-display text-base font-bold tracking-[-0.02em] text-[var(--clay-text)] hover:text-[var(--clay-accent)] transition-opacity duration-200 shrink-0 whitespace-nowrap ${
             scrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
           Ashutosh Singh
         </a>
 
-        {/* Right Controls: Compact 52x26 Day/Night Switcher + Anchored Pill Menu */}
-        <div className="flex items-center gap-3 shrink-0">
-          <ThemeToggle isDark={isDark} onToggle={onToggleTheme} />
+        {/* Right Controls: 6-Theme Clay Switcher + Anchored Clay Navigation Menu */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <ThemeToggle
+            themeId={themeId}
+            activeTheme={activeTheme}
+            onSelectTheme={onSelectTheme}
+          />
 
           <div ref={menuContainerRef} className="relative">
             <button
@@ -110,7 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
               aria-controls="site-nav-menu"
-              className="w-10 h-10 inline-flex items-center justify-center rounded-xl m3-btn-tonal cursor-pointer shrink-0"
+              className="w-10 h-10 inline-flex items-center justify-center rounded-2xl clay-btn cursor-pointer shrink-0"
             >
               {menuOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -123,25 +130,21 @@ export const Navbar: React.FC<NavbarProps> = ({
               <nav
                 id="site-nav-menu"
                 aria-label="Main Navigation"
-                className="absolute right-0 top-[calc(100%+10px)] w-36 flex flex-col gap-2 origin-top-right"
+                className="absolute right-0 top-[calc(100%+10px)] w-44 rounded-[24px] clay-popover p-2.5 flex flex-col gap-1.5 origin-top-right animate-gpu-scale-in"
               >
-                <ul className="flex flex-col gap-2 w-full">
-                  {NAV_LINKS.map((link, index) => {
+                <ul className="flex flex-col gap-1.5 w-full">
+                  {NAV_LINKS.map((link) => {
                     const isActive = activeSection === link.id;
                     return (
-                      <li
-                        key={link.id}
-                        style={{ animationDelay: `${index * 24}ms` }}
-                        className="w-full animate-gpu-scale-in"
-                      >
+                      <li key={link.id} className="w-full">
                         <a
                           href={link.href}
                           aria-current={isActive ? 'location' : undefined}
                           onClick={(e) => scrollToSection(e, link.href)}
-                          className={`w-full inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 rounded-full font-sans text-[14px] whitespace-nowrap shadow-[var(--md-sys-elevation-2)] border transition-transform duration-150 ease-out hover:-translate-x-0.5 active:scale-95 ${
+                          className={`w-full inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded-2xl font-sans text-[14px] whitespace-nowrap transition-all duration-150 ${
                             isActive
-                              ? 'bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)] border-transparent font-semibold'
-                              : 'bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)] border-[var(--md-sys-color-outline-variant)] font-medium hover:bg-[var(--md-sys-color-surface-high)]'
+                              ? 'clay-btn-accent font-semibold'
+                              : 'text-[var(--clay-text)] font-medium hover:bg-[var(--clay-surface-soft)] hover:text-[var(--clay-accent)]'
                           }`}
                         >
                           {link.label}
@@ -154,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <PWAInstallButton
                   compact
                   onInstalled={() => setMenuOpen(false)}
-                  className="w-full"
+                  className="w-full mt-1"
                 />
               </nav>
             )}

@@ -18,20 +18,20 @@ interface SystemRowProps {
 
 const SystemRow: React.FC<SystemRowProps> = ({ system }) => {
   return (
-    <article className="pt-5 border-t border-[var(--md-sys-color-outline-variant)] animate-gpu-fade-up">
-      <p className="font-sans text-[13px] font-medium text-[var(--md-sys-color-primary)] mb-1">
+    <article className="rounded-[26px] clay-card p-6 sm:p-7 animate-gpu-fade-up">
+      <p className="font-sans text-[13px] font-semibold text-[var(--clay-accent)] mb-1">
         {system.gampCategory}
       </p>
 
-      <h3 className="font-display text-base font-bold text-[var(--md-sys-color-on-surface)] mb-2">
+      <h3 className="font-display text-base font-bold text-[var(--clay-text)] mb-2">
         {system.name}
       </h3>
 
-      <p className="font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed mb-3">
+      <p className="font-sans text-[15px] text-[var(--clay-text-muted)] leading-relaxed mb-3">
         {system.description}
       </p>
 
-      <ul className="space-y-1.5 font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] list-disc pl-4 marker:text-[var(--md-sys-color-primary)]">
+      <ul className="space-y-1.5 font-sans text-[15px] text-[var(--clay-text-muted)] list-disc pl-4 marker:text-[var(--clay-accent)]">
         {system.controlHighlights.map((item) => (
           <li key={item} className="leading-relaxed">
             {item}
@@ -53,23 +53,23 @@ export const Projects: React.FC = () => {
   return (
     <section
       id="work"
-      className="py-12 sm:py-16"
+      className="py-8 sm:py-12"
     >
-      <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
+      <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
         <div className="max-w-[64ch] mb-6">
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)] mb-2.5">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--clay-text)] mb-2">
             Systems I&apos;ve validated
           </h2>
-          <p className="font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed">
+          <p className="font-sans text-[15px] text-[var(--clay-text-muted)] leading-relaxed">
             A selection of the 15+ lab and enterprise systems I&apos;ve qualified across pharma and advisory work.
           </p>
         </div>
 
-        {/* Clean Underline Tab Bar */}
+        {/* Sculpted Clay Segmented Category Filter */}
         <div
           role="tablist"
           aria-label="Filter validated systems by category"
-          className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[var(--md-sys-color-outline-variant)] mb-8"
+          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-[22px] clay-inset mb-7 max-w-full"
         >
           {CATEGORIES.map((category) => {
             const isActive = selectedCategory === category;
@@ -80,10 +80,10 @@ export const Projects: React.FC = () => {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`-mb-px pb-3 border-b-2 font-sans text-[14px] transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                className={`min-h-[38px] px-4 py-1.5 rounded-2xl font-sans text-[13px] sm:text-[14px] transition-all duration-150 cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? 'border-[var(--md-sys-color-primary)] text-[var(--md-sys-color-primary)] font-semibold'
-                    : 'border-transparent text-[var(--md-sys-color-on-surface-variant)] font-medium hover:text-[var(--md-sys-color-on-surface)]'
+                    ? 'clay-btn-accent font-semibold'
+                    : 'text-[var(--clay-text-muted)] font-medium hover:text-[var(--clay-text)] hover:bg-[var(--clay-surface-soft)]'
                 }`}
               >
                 {category}
@@ -92,8 +92,8 @@ export const Projects: React.FC = () => {
           })}
         </div>
 
-        {/* 2-Column Borderless Editorial Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+        {/* 2-Column Claymorphism System Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredSystems.map((system) => (
             <SystemRow
               key={`${selectedCategory}-${system.id}`}

@@ -100,40 +100,40 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
     <section
       id="contact"
       aria-label="Contact"
-      className="pt-12 pb-14 sm:pt-16 sm:pb-16"
+      className="pt-8 pb-14 sm:pt-12 sm:pb-16"
     >
-      <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-12 items-start">
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--md-sys-color-on-surface)]">
+      <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-5 md:gap-10 items-start">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[var(--clay-text)]">
             Contact
           </h2>
 
           <div>
-            <p className="font-sans text-[15px] text-[var(--md-sys-color-on-surface-variant)] leading-relaxed max-w-[64ch] mb-6">
+            <p className="font-sans text-[15px] text-[var(--clay-text-muted)] leading-relaxed max-w-[64ch] mb-6">
               Got a question about CSV, IT risk work, or just want to connect? Drop me a note anytime.
             </p>
 
-            {/* Clean Hairline-Separated Contact Directory */}
-            <div className="divide-y divide-[var(--md-sys-color-outline-variant)] border-y border-[var(--md-sys-color-outline-variant)]">
+            {/* Tactile Claymorphism Contact Cards */}
+            <div className="space-y-3.5">
               <button
                 type="button"
                 onClick={copyEmailToClipboard}
-                className="w-full text-left flex items-center justify-between gap-4 py-4 hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 cursor-pointer group"
+                className="w-full text-left flex items-center justify-between gap-4 px-5 sm:px-6 py-4 rounded-[24px] clay-card-interactive cursor-pointer group"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
-                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
-                    <Mail className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--clay-text-muted)] w-28 shrink-0">
+                    <Mail className="w-4 h-4 text-[var(--clay-accent)] shrink-0" aria-hidden="true" />
                     <span>Email</span>
                   </span>
-                  <span className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 break-all sm:break-normal">
+                  <span className="font-sans text-[15px] font-semibold text-[var(--clay-text)] group-hover:text-[var(--clay-accent)] transition-colors duration-150 break-all sm:break-normal">
                     kshatriya205902@gmail.com
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-sans text-[13px] text-[var(--md-sys-color-on-surface-variant)] shrink-0">
+                <span className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-[var(--clay-text-muted)] shrink-0">
                   {copiedEmail ? (
                     <>
-                      <Check className="w-4 h-4 text-[var(--md-sys-color-primary)] animate-gpu-scale-in" aria-hidden="true" />
-                      <span className="hidden sm:inline text-[var(--md-sys-color-primary)]">Copied</span>
+                      <Check className="w-4 h-4 text-[var(--clay-accent)] animate-gpu-scale-in" aria-hidden="true" />
+                      <span className="hidden sm:inline text-[var(--clay-accent)]">Copied</span>
                     </>
                   ) : (
                     <>
@@ -148,45 +148,45 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
                 href="https://www.linkedin.com/in/irealashu/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between gap-4 py-4 group"
+                className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 rounded-[24px] clay-card-interactive group"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
-                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
-                    <LinkedinIcon className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" />
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--clay-text-muted)] w-28 shrink-0">
+                    <LinkedinIcon className="w-4 h-4 text-[var(--clay-accent)] shrink-0" />
                     <span>LinkedIn</span>
                   </span>
-                  <span className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 truncate">
+                  <span className="font-sans text-[15px] font-semibold text-[var(--clay-text)] group-hover:text-[var(--clay-accent)] transition-colors duration-150 truncate">
                     linkedin.com/in/irealashu
                   </span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--md-sys-color-on-surface-variant)] group-hover:text-[var(--md-sys-color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--clay-text-muted)] group-hover:text-[var(--clay-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" aria-hidden="true" />
               </a>
 
               <a
                 href="https://github.com/irealashu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-between gap-4 py-4 group"
+                className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 rounded-[24px] clay-card-interactive group"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
-                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
-                    <GithubIcon className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" />
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--clay-text-muted)] w-28 shrink-0">
+                    <GithubIcon className="w-4 h-4 text-[var(--clay-accent)] shrink-0" />
                     <span>GitHub</span>
                   </span>
-                  <span className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors duration-150 truncate">
+                  <span className="font-sans text-[15px] font-semibold text-[var(--clay-text)] group-hover:text-[var(--clay-accent)] transition-colors duration-150 truncate">
                     github.com/irealashu
                   </span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--md-sys-color-on-surface-variant)] group-hover:text-[var(--md-sys-color-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--clay-text-muted)] group-hover:text-[var(--clay-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" aria-hidden="true" />
               </a>
 
-              <div className="w-full flex items-center justify-between gap-4 py-4">
+              <div className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 rounded-[24px] clay-surface-soft">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 min-w-0">
-                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--md-sys-color-on-surface-variant)] w-28 shrink-0">
-                    <MapPin className="w-4 h-4 text-[var(--md-sys-color-primary)] shrink-0" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 font-sans text-[13px] font-medium text-[var(--clay-text-muted)] w-28 shrink-0">
+                    <MapPin className="w-4 h-4 text-[var(--clay-accent)] shrink-0" aria-hidden="true" />
                     <span>Location</span>
                   </span>
-                  <p className="font-sans text-[15px] font-semibold text-[var(--md-sys-color-on-surface)]">
+                  <p className="font-sans text-[15px] font-semibold text-[var(--clay-text)]">
                     Gurugram, Haryana, India
                   </p>
                 </div>
@@ -195,7 +195,7 @@ export const Footer: React.FC<FooterProps> = ({ onCopySuccess }) => {
           </div>
         </div>
 
-        <footer className="mt-14 pt-6 sm:pr-16 border-t border-[var(--md-sys-color-outline-variant)] flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[13px] text-[var(--md-sys-color-on-surface-variant)]">
+        <footer className="mt-14 pt-6 sm:pr-16 border-t border-[var(--clay-divider)] flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-[13px] text-[var(--clay-text-muted)]">
           <span>© {new Date().getFullYear()} Ashutosh Singh · irealashu.in</span>
           <span>Cyber &amp; Digital Risk Advisory · CSV &amp; GxP Compliance</span>
         </footer>

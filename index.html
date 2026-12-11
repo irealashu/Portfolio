@@ -8,20 +8,33 @@
     <meta name="keywords" content="Ashutosh Singh, irealashu, Cyber Risk Advisory, PwC India, Computerized System Validation, CSV, GAMP 5, 21 CFR Part 11, EU Annex 11, ALCOA++, IT GRC" />
     <meta name="author" content="Ashutosh Singh" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#EBF1F9" />
     <script>
       (function () {
         try {
-          var stored = localStorage.getItem('color-scheme');
-          if (stored === 'light' || stored === 'dark') {
-            document.querySelector('meta[name="color-scheme"]').content = stored;
+          var themes = {
+            'cloud-sky': { mode: 'light', bg: '#EBF1F9' },
+            'sage-clay': { mode: 'light', bg: '#EAF1EC' },
+            'warm-apricot': { mode: 'light', bg: '#F5ECE5' },
+            'midnight-cobalt': { mode: 'dark', bg: '#111622' },
+            'obsidian-pine': { mode: 'dark', bg: '#101A16' },
+            'velvet-dusk': { mode: 'dark', bg: '#191420' }
+          };
+          var saved = localStorage.getItem('portfolio-theme');
+          if (!saved || !themes[saved]) {
+            var legacy = localStorage.getItem('color-scheme');
+            var prefersDark = legacy === 'dark' || (!legacy && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            saved = prefersDark ? 'midnight-cobalt' : 'cloud-sky';
           }
-          var isDark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var active = themes[saved];
+          document.documentElement.dataset.theme = saved;
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) schemeMeta.content = active.mode;
           var themeMeta = document.querySelector('meta[name="theme-color"]');
-          if (themeMeta) themeMeta.content = isDark ? '#0F131A' : '#F7F9FC';
+          if (themeMeta) themeMeta.content = active.bg;
         } catch (e) {}
       })();
     </script>
-    <meta name="theme-color" content="#F7F9FC" />
     <meta name="application-name" content="Ashutosh" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
