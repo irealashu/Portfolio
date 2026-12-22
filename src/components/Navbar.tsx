@@ -122,9 +122,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             <nav
               id="site-nav-menu"
               aria-label="Main Navigation"
-              className="absolute right-0 top-[calc(100%+10px)] w-56 max-w-[calc(100vw-2.5rem)] rounded-[24px] clay-popover p-2.5 flex flex-col gap-1.5 origin-top-right animate-gpu-scale-in"
+              className="absolute right-0 top-[calc(100%+10px)] w-56 max-w-[calc(100vw-2.5rem)] max-h-[calc(100dvh-6rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[24px] clay-popover p-2.5 flex flex-col gap-1.5 origin-top-right animate-gpu-scale-in"
             >
-              <ul className="flex flex-col gap-1.5 w-full">
+              <ul className="flex flex-col gap-1.5 w-full shrink-0">
                 {NAV_LINKS.map((link) => {
                   const isActive = activeSection === link.id;
                   return (
@@ -147,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               </ul>
 
               <div
-                className="h-px my-1 mx-2 bg-[var(--clay-divider)]"
+                className="h-px my-1 mx-2 bg-[var(--clay-divider)] shrink-0"
                 aria-hidden="true"
               />
 
@@ -155,6 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 themeId={themeId}
                 activeTheme={activeTheme}
                 onSelectTheme={onSelectTheme}
+                className="shrink-0"
               />
             </nav>
           )}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Check, ChevronDown, Moon, Palette, Sun } from 'lucide-react';
 import {
   DARK_THEMES,
@@ -56,6 +56,16 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   className = '',
 }) => {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open || !menuRef.current) return;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    menuRef.current.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'nearest',
+    });
+  }, [open]);
 
   const handleSelect = (id: ThemeId) => {
     onSelectTheme(id);
@@ -94,10 +104,11 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
 
       {open && (
         <div
+          ref={menuRef}
           id="clay-theme-menu"
           role="menu"
           aria-label="Choose color theme"
-          className="mt-2 pt-2 px-0.5 max-h-[min(45vh,320px)] overflow-y-auto animate-gpu-fade-in"
+          className="mt-2 pt-2 px-0.5 animate-gpu-fade-in"
         >
           <div className="mb-2">
             <div className="flex items-center gap-1.5 px-2 pb-1 text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
