@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Check, Moon, Palette, Sun } from 'lucide-react';
+import React, { useState } from 'react';
+import { Check, ChevronDown, Moon, Palette, Sun } from 'lucide-react';
 import {
   DARK_THEMES,
   LIGHT_THEMES,
@@ -24,16 +24,16 @@ const ThemeOptionRow: React.FC<{
     role="menuitemradio"
     aria-checked={isSelected}
     onClick={() => onSelect(theme.id)}
-    className={`w-full min-h-[42px] px-3 py-2 rounded-2xl flex items-center justify-between gap-2.5 text-left font-sans text-[13px] cursor-pointer transition-all duration-150 ${
+    className={`w-full min-h-[38px] px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-left font-sans text-[13px] cursor-pointer transition-all duration-150 ${
       isSelected
         ? 'clay-inset font-semibold text-[var(--clay-accent)]'
         : 'text-[var(--clay-text)] font-medium hover:bg-[var(--clay-surface-soft)]'
     }`}
   >
-    <span className="flex items-center gap-2.5 min-w-0">
+    <span className="flex items-center gap-2 min-w-0">
       <span
         aria-hidden="true"
-        className="w-5 h-5 rounded-full clay-swatch-orb shrink-0 inline-flex items-center justify-center border border-white/40"
+        className="w-4 h-4 rounded-full clay-swatch-orb shrink-0 inline-flex items-center justify-center border border-white/40"
         style={{
           background: `linear-gradient(135deg, ${theme.surface} 0%, ${theme.bg} 46%, ${theme.accent} 46%, ${theme.accent} 100%)`,
         }}
@@ -42,7 +42,7 @@ const ThemeOptionRow: React.FC<{
     </span>
     {isSelected && (
       <Check
-        className="w-4 h-4 text-[var(--clay-accent)] shrink-0 animate-gpu-scale-in"
+        className="w-3.5 h-3.5 text-[var(--clay-accent)] shrink-0 animate-gpu-scale-in"
         aria-hidden="true"
       />
     )}
@@ -56,59 +56,40 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
   className = '',
 }) => {
   const [open, setOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('pointerdown', handlePointerDown);
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [open]);
 
   const handleSelect = (id: ThemeId) => {
     onSelectTheme(id);
-    setOpen(false);
   };
 
   return (
-    <div ref={containerRef} className={`relative ${className}`}>
+    <div className={`w-full ${className}`}>
       <button
-        ref={triggerRef}
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        aria-label={`Change theme (current: ${activeTheme.name})`}
+        aria-label={`Themes (current: ${activeTheme.name})`}
         aria-expanded={open}
-        aria-haspopup="menu"
         aria-controls="clay-theme-menu"
-        className="h-10 px-3 sm:px-3.5 rounded-2xl clay-btn inline-flex items-center gap-2 font-sans text-[13px] font-semibold text-[var(--clay-text)] cursor-pointer shrink-0 whitespace-nowrap"
+        className="w-full min-h-[40px] px-3.5 py-2 rounded-2xl clay-btn inline-flex items-center justify-between gap-2 font-sans text-[13px] font-semibold text-[var(--clay-text)] cursor-pointer whitespace-nowrap"
       >
-        <span
-          aria-hidden="true"
-          className="w-4 h-4 rounded-full clay-swatch-orb shrink-0 border border-white/50"
-          style={{
-            background: `linear-gradient(135deg, ${activeTheme.surface} 0%, ${activeTheme.surface} 45%, ${activeTheme.accent} 45%, ${activeTheme.accent} 100%)`,
-          }}
-        />
-        <span className="hidden sm:inline">{activeTheme.name}</span>
-        <Palette className="w-3.5 h-3.5 text-[var(--clay-text-muted)] shrink-0" aria-hidden="true" />
+        <span className="flex items-center gap-2 min-w-0">
+          <span
+            aria-hidden="true"
+            className="w-4 h-4 rounded-full clay-swatch-orb shrink-0 border border-white/50"
+            style={{
+              background: `linear-gradient(135deg, ${activeTheme.surface} 0%, ${activeTheme.surface} 45%, ${activeTheme.accent} 45%, ${activeTheme.accent} 100%)`,
+            }}
+          />
+          <span className="truncate">Themes</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5 shrink-0 text-[var(--clay-text-muted)]">
+          <Palette className="w-3.5 h-3.5" aria-hidden="true" />
+          <ChevronDown
+            className={`w-3.5 h-3.5 transition-transform duration-150 ${
+              open ? 'rotate-180' : ''
+            }`}
+            aria-hidden="true"
+          />
+        </span>
       </button>
 
       {open && (
@@ -116,12 +97,12 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           id="clay-theme-menu"
           role="menu"
           aria-label="Choose color theme"
-          className="absolute right-0 top-[calc(100%+10px)] w-60 max-w-[calc(100vw-2rem)] rounded-[24px] clay-popover p-3 z-50 origin-top-right animate-gpu-scale-in"
+          className="mt-2 pt-2 px-0.5 max-h-[min(45vh,320px)] overflow-y-auto animate-gpu-fade-in"
         >
-          <div className="mb-2.5">
-            <div className="flex items-center gap-1.5 px-2.5 pb-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
-              <Sun className="w-3.5 h-3.5 text-[var(--clay-accent)]" aria-hidden="true" />
-              <span>Light Themes</span>
+          <div className="mb-2">
+            <div className="flex items-center gap-1.5 px-2 pb-1 text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
+              <Sun className="w-3 h-3 text-[var(--clay-accent)]" aria-hidden="true" />
+              <span>Light</span>
             </div>
             <div className="space-y-1">
               {LIGHT_THEMES.map((theme) => (
@@ -136,14 +117,14 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           </div>
 
           <div
-            className="h-px my-2.5 mx-2 bg-[var(--clay-divider)]"
+            className="h-px my-2 mx-2 bg-[var(--clay-divider)]"
             aria-hidden="true"
           />
 
           <div>
-            <div className="flex items-center gap-1.5 px-2.5 pb-1.5 text-[11px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
-              <Moon className="w-3.5 h-3.5 text-[var(--clay-accent)]" aria-hidden="true" />
-              <span>Dark Themes</span>
+            <div className="flex items-center gap-1.5 px-2 pb-1 text-[10px] font-semibold tracking-[0.06em] uppercase text-[var(--clay-text-muted)]">
+              <Moon className="w-3 h-3 text-[var(--clay-accent)]" aria-hidden="true" />
+              <span>Dark</span>
             </div>
             <div className="space-y-1">
               {DARK_THEMES.map((theme) => (
